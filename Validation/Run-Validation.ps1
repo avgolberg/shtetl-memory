@@ -89,7 +89,7 @@ if ($Steps -contains "Play") {
     foreach ($run in $runs) {
         if (-not $run.Process.WaitForExit(600000)) { $run.Process.Kill() }
         $file = Join-Path $run.Dir "result.txt"
-        $result = if (Test-Path $file) { (Get-Content $file)[0] } else { "NOT FINISHED" }
+        $result = if (Test-Path $file) { @(Get-Content $file)[0] } else { "NOT FINISHED" }
         "Play {0}: {1}" -f $run.Name, $result
         if ($result -ne "PASS") { $failed = $true }
     }
