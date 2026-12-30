@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Oksana NPCDialogue
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
   npcName: Oksana
-  npcPortrait: {fileID: 21300000, guid: 60d952ca510efd44691bd99954bed868, type: 3}
+  npcPortrait: {fileID: 7103099080351291605, guid: 41e091d39c6e6ae4897e777d04608f42, type: 3}
   dialogueLines:
   - Hello! Sorry, one moment... The phone never stops.
   - There. Welcome to the House of Culture. I'm Oksana.

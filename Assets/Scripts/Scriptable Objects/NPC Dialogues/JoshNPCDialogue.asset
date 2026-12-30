@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: JoshNPCDialogue
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
   npcName: Pavlo
-  npcPortrait: {fileID: 6120914730915384989, guid: 467776c76e27a60458e1586308cd9c72, type: 3}
+  npcPortrait: {fileID: 5526945996380247727, guid: ebb9b15f1df57b74b895286191263d30, type: 3}
   dialogueLines:
   - "Ah\u2026 dropped my wallet in there."
   - "Can\u2019t bend down properly anymore\u2026"
@@ -60,19 +60,25 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 04112cc6c8a48fd4a8c00310d2914eef, type: 3}
   - {fileID: 8300000, guid: f28d7641f39366346a346b3accb99e6d, type: 3}
   voiceVolume: 0.3
-  voicePitch: 1.5
+  voicePitch: 1
   choices:
   - dialogueIndex: 1
     choices:
     - "I\u2019ll take a look."
     nextDialogueIndexes: 02000000
     givesQuest: 01
+    requiresFlags: []
+    hiddenByFlags: []
   - dialogueIndex: 3
     choices:
     - Maybe you know where this house is?
     nextDialogueIndexes: 04000000
     givesQuest: 00
+    requiresFlags: []
+    hiddenByFlags: []
   quest: {fileID: 11400000, guid: ba511577ee717b54f948c6f465f2c042, type: 2}
   questInProgressIndex: 2
   questCompletedIndex: 3
   repeatDialogueIndex: 7
+  repeatAfterFlag: 
+  lineEvents: []

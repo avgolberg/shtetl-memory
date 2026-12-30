@@ -15,22 +15,22 @@ MonoBehaviour:
   npcName: Halyna
   npcPortrait: {fileID: -6471082416391893753, guid: 53d5f5efd048d2d4081b29c56deb11a6, type: 3}
   dialogueLines:
-  - "A Jewish family lived here before us."
-  - "They were killed during the war."
-  - "I heard very little about them."
-  - "I don't even know their family name."
-  - "My grandmother said they always shopped at the market on Fridays."
-  - "After the war, the authorities let my family live here."
-  - "We had many children, and my father worked at a factory."
-  - "Only an old wardrobe was left from the old family."
-  - "I have a key somewhere, but I never opened it."
-  - "It must be in that box, with all the other keys."
-  - "But it's such a mess! Could you find the old keys?"
-  - "Thank you. My eyes are not what they used to be."
-  - "Did you find the old keys, dear?"
-  - "Yes, these are the old keys!"
-  - "Come inside, dear. Let's see what they open."
-  - "The door is open. I'll wait here in the garden."
+  - A Jewish family lived here before us.
+  - They were killed during the war.
+  - I heard very little about them.
+  - I don't even know their family name.
+  - My grandmother said they always shopped at the market on Fridays.
+  - After the war, the authorities let my family live here.
+  - We had many children, and my father worked at a factory.
+  - Only an old wardrobe was left from the old family.
+  - I have a key somewhere, but I never opened it.
+  - It must be in that box, with all the other keys.
+  - But it's such a mess! Could you find the old keys?
+  - Thank you. My eyes are not what they used to be.
+  - Did you find the old keys, dear?
+  - Yes, these are the old keys!
+  - Come inside, dear. Let's see what they open.
+  - The door is open. I'll wait here in the garden.
   autoProgressLines: 01010101010101010101010101010101
   endDialogueLines: 00000000000000000000000101000000
   questHandInIndex: 00000000000000000000000000000000
@@ -100,10 +100,21 @@ MonoBehaviour:
   choices:
   - dialogueIndex: 10
     choices:
-    - "I'll look for them."
+    - I'll look for them.
     nextDialogueIndexes: 0b000000
     givesQuest: 01
+    requiresFlags: []
+    hiddenByFlags: []
   quest: {fileID: 11400000, guid: 30e4b76b44934bc40bcd8ddd44b4c221, type: 2}
   questInProgressIndex: 12
   questCompletedIndex: 13
   repeatDialogueIndex: -1
+  repeatAfterFlag: 
+  lineEvents:
+  - lineIndex: 0
+    setFlags: halyna_story
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0

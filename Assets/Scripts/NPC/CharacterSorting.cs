@@ -58,7 +58,7 @@ public class CharacterSorting : MonoBehaviour
         if (sortingGroup == null)
             return;
 
-        int baseOrder = -(int)(transform.position.y * yMultiplier) + tieBreaker;
+        int baseOrder = -(int)(transform.position.y * Mathf.Min(yMultiplier, 40)) + tieBreaker;
         sortingGroup.sortingOrder = baseOrder;
     }
 }

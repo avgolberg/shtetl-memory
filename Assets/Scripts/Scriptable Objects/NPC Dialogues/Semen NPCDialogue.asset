@@ -1,0 +1,383 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5af86c06a1cd5294e909c2ee75d2c673, type: 3}
+  m_Name: Semen NPCDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: Semen
+  npcPortrait: {fileID: -4375056209898542047, guid: 9184323f88eedd84081b3631e2fd3051, type: 3}
+  dialogueLines:
+  - Shh. I'm just saying good morning to them.
+  - Good morning, stones. Good morning, young one.
+  - I'm Semen. I come here almost every day.
+  - What would you like to know?
+  - The House of Culture. My parents prayed there.
+  - People argued there, and sang, and made peace.
+  - The building is still standing. That is a lot.
+  - Where did you find this?
+  - Rivka and David. 1937.
+  - These are my parents.
+  - I have never seen this. Never in my life.
+  - My mother said the neighbours helped with everything.
+  - The library was once a house of help for the poor.
+  - There must be a notebook. Ask Nadiia, the librarian.
+  - Yiddish. Old handwriting. My mother wrote like this.
+  - '"To my father." That is all it says outside.'
+  - Find out who he was. Then we can open it.
+  - Natan ben Shlomo. So he sewed my mother's dress...
+  - And your great-grandmother was his daughter.
+  - Give me your pencil. Hebrew goes from right to left.
+  - There is no surname on our stones.
+  - Only the name, and the name of the father. Like this.
+  - I think I have seen him here. Take the letter with you.
+  - Read slowly, from the right. The first letter is a hook.
+  - And he helped people. A stork means kindness.
+  - My parents left in time, in 1941. Their families stayed.
+  - I was born after the war, in 1946.
+  - Now I'm seventy, and I clean the stones.
+  - Somebody should.
+  - Ah. One square without paint. You have good eyes.
+  - It is for the Temple in Jerusalem. It was destroyed.
+  - While there is no Temple, no home is complete.
+  - So people left a small piece of wall bare.
+  - You found me out. Yes, I wrote that.
+  - I stood in the hall where my parents were married.
+  - I waited to feel something. Then the choir started.
+  - My mother was silent about the war. The whole street was.
+  - Who told you that? The fisherman? He is right.
+  - It was the mikvah. A place to wash and begin again.
+  - Usually it is built even before the synagogue.
+  - Here the river was good enough.
+  - They are names, and wishes.
+  - A lion for Leib. A deer for Hirsh. A bird for Feiga.
+  - 'Leave a small stone when you visit. It means: I was here.'
+  - Good. He waited a long time for his mail.
+  - Say his name sometimes. Then he is not only a stone.
+  - And if you see Petro on the forest road, tell him too.
+  - Then you have what you came for?
+  - Light the candles on Friday. Safe road, young one.
+  - Good. There is always one more thing to see.
+  - Go in peace. I'm not going anywhere.
+  autoProgressLines: 010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101
+  endDialogueLines: 000000000000010000000000000100000100000000000100010000000100000001000000010000000100000100000100010101
+  questHandInIndex: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  journalUpdates:
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  autoProgressDelay: 2.5
+  typingSpeed: 0.055
+  voiceSounds:
+  - {fileID: 8300000, guid: 02e1128777e03ee4a9e7c234f01f719a, type: 3}
+  - {fileID: 8300000, guid: a33e0cd72754d7d419b7e6a98b5b76b9, type: 3}
+  - {fileID: 8300000, guid: 09658260991c59448a4dbd080d0d221c, type: 3}
+  - {fileID: 8300000, guid: 04112cc6c8a48fd4a8c00310d2914eef, type: 3}
+  - {fileID: 8300000, guid: f28d7641f39366346a346b3accb99e6d, type: 3}
+  voiceVolume: 0.3
+  voicePitch: 0.82
+  choices:
+  - dialogueIndex: 3
+    choices:
+    - Oksana says you know the old synagogue.
+    - I found this wedding invitation.
+    - Can you read this letter?
+    - Her father was Natan ben Shlomo.
+    - I can't find the stone.
+    - I read him the letter.
+    - I think I'm ready to go home.
+    - Why do you come here every day?
+    - Why is the wall in this photo bare?
+    - Are you the S. in the visitors' book?
+    - The river gives life back?
+    - Why are there animals on the stones?
+    - Goodbye.
+    nextDialogueIndexes: 04000000070000000e00000011000000170000002c0000002f000000190000001d00000021000000250000002900000032000000
+    givesQuest: 00000000000000000000000000
+    requiresFlags:
+    - hoc_synagogue_revealed
+    - house_finds_seen
+    - 
+    - board_natan
+    - semen_wrote_name
+    - letter_read
+    - letter_read
+    - 
+    - semen_wedding_told
+    - hoc_clue_book,semen_wedding_told
+    - river_heard
+    - semen_life_told
+    - 
+    hiddenByFlags:
+    - semen_asked_synagogue
+    - semen_wedding_told
+    - envelope_seen,board_natan
+    - semen_wrote_name
+    - grave_found
+    - semen_after_letter
+    - 
+    - semen_life_told
+    - wall_told
+    - semen_is_s
+    - mikvah_known
+    - semen_symbols
+    - 
+  - dialogueIndex: 47
+    choices:
+    - Yes. I'm going home.
+    - Not yet.
+    nextDialogueIndexes: 3000000031000000
+    givesQuest: 0000
+    requiresFlags:
+    - 
+    - 
+    hiddenByFlags:
+    - 
+    - 
+  quest: {fileID: 0}
+  questInProgressIndex: 0
+  questCompletedIndex: 0
+  repeatDialogueIndex: 3
+  repeatAfterFlag: met_semen
+  lineEvents:
+  - lineIndex: 2
+    setFlags: met_semen
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 6
+    setFlags: 
+    completeObjective: semen_asked_synagogue
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 13
+    setFlags: semen_wedding_told
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 16
+    setFlags: envelope_seen
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 21
+    setFlags: 
+    completeObjective: semen_wrote_name
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 28
+    setFlags: semen_life_told
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 32
+    setFlags: wall_told
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 36
+    setFlags: semen_is_s
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 40
+    setFlags: mikvah_known
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 43
+    setFlags: semen_symbols
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 46
+    setFlags: semen_after_letter
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 48
+    setFlags: go_home
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0

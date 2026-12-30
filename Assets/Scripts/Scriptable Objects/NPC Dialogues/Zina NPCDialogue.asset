@@ -1,0 +1,132 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5af86c06a1cd5294e909c2ee75d2c673, type: 3}
+  m_Name: Zina NPCDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: Zina
+  npcPortrait: {fileID: -6453123000878647890, guid: a669c63a056019c4a82bfbf52473011b, type: 3}
+  dialogueLines:
+  - Everything here is old. Me too! Ha!
+  - I'm Zina. Look around. Old things like to talk.
+  - Do you see something you like?
+  - From attics. People clean a house and bring me boxes.
+  - An iron, a violin, a case. Nobody asks whose they were.
+  - You ask. So look at them well.
+  - For you? One hundred. For others, one hundred and ten.
+  - It has no strings. But it remembers a few songs.
+  - And? You have a different face now.
+  - Fridays were the big day here. Half the town came.
+  - Now I sell what is left. Somebody has to keep it.
+  - Come back with money. Or without. I like company.
+  autoProgressLines: 010101010101010101010101
+  endDialogueLines: 000000000001000100000101
+  questHandInIndex: 000000000000000000000000
+  journalUpdates:
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  autoProgressDelay: 2.5
+  typingSpeed: 0.04
+  voiceSounds:
+  - {fileID: 8300000, guid: 107bcd6a36e288644893e2bd78e0d553, type: 3}
+  - {fileID: 8300000, guid: 9577fc1aa39f43e4b8935c8663e9a62f, type: 3}
+  - {fileID: 8300000, guid: 015808df0c57a7540bf604389b0697eb, type: 3}
+  - {fileID: 8300000, guid: 802741afe8d9ff34db8f19ad8a208bd7, type: 3}
+  - {fileID: 8300000, guid: deeb8bd54d5ef7d429721250303bdbea, type: 3}
+  voiceVolume: 0.3
+  voicePitch: 0.95
+  choices:
+  - dialogueIndex: 2
+    choices:
+    - Where are these things from?
+    - How much is the violin?
+    - I looked at all of them.
+    - Goodbye.
+    nextDialogueIndexes: 0300000006000000080000000b000000
+    givesQuest: 00000000
+    requiresFlags:
+    - 
+    - 
+    - memory_tailor,memory_klezmer,memory_friday,memory_peddler,memory_women
+    - 
+    hiddenByFlags:
+    - zina_things
+    - zina_violin
+    - zina_all
+    - 
+  quest: {fileID: 0}
+  questInProgressIndex: 0
+  questCompletedIndex: 0
+  repeatDialogueIndex: 2
+  repeatAfterFlag: zina_met
+  lineEvents:
+  - lineIndex: 1
+    setFlags: zina_met
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 5
+    setFlags: zina_things
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 7
+    setFlags: zina_violin
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 10
+    setFlags: zina_all
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0

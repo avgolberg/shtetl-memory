@@ -64,15 +64,53 @@ public class SaveController : MonoBehaviour
         sd.hasSeenIntro = HasSeenIntro;
         sd.selectedCharacter = PlayerCharacterState.SelectedCharacter;
 
-        File.WriteAllText(saveLocation, JsonUtility.ToJson(sd));
+        //Written next to the save first, so a crash while writing never leaves a broken save; the last good one is kept
+        string temp = saveLocation + ".tmp";
+        File.WriteAllText(temp, JsonUtility.ToJson(sd));
+        if (File.Exists(saveLocation)) File.Copy(saveLocation, BackupLocation, true);
+        File.Copy(temp, saveLocation, true);
+        File.Delete(temp);
+    }
+
+    private string BackupLocation => saveLocation + ".bak";
+    public bool HasSave => File.Exists(saveLocation);
+
+    //New Game: the old save is kept once as saveData.previous.json; the scene is loaded again by the caller
+    public void ResetSave()
+    {
+        if (File.Exists(saveLocation))
+        {
+            File.Copy(saveLocation, Path.Combine(Path.GetDirectoryName(saveLocation), "saveData.previous.json"), true);
+            File.Delete(saveLocation);
+        }
+        if (File.Exists(BackupLocation)) File.Delete(BackupLocation);
+    }
+
+    //A damaged save falls back to the previous one; if that is damaged too, it is set aside and a new game starts
+    private SaveData ReadSave()
+    {
+        foreach (string path in new[] { saveLocation, BackupLocation })
+        {
+            if (!File.Exists(path)) continue;
+            try
+            {
+                SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(path));
+                if (data != null) return data;
+            }
+            catch (System.Exception e) when (e is System.ArgumentException || e is IOException)
+            {
+                Debug.LogWarning($"Save file '{Path.GetFileName(path)}' can't be read: {e.Message}");
+            }
+        }
+        if (File.Exists(saveLocation)) File.Copy(saveLocation, saveLocation + ".damaged", true);
+        return null;
     }
 
     public void LoadGame()
     {
-        if (File.Exists(saveLocation))
+        SaveData saveData = ReadSave();
+        if (saveData != null)
         {
-            SaveData saveData = JsonUtility.FromJson<SaveData>(File.ReadAllText(saveLocation));
-
             Location[] locations = FindObjectsByType<Location>(FindObjectsSortMode.None);
             Location targetLocation = locations.FirstOrDefault(l => l.LocationID == saveData.currentLocationID);
             if (targetLocation == null)

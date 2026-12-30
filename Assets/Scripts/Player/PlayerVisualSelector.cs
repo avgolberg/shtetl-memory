@@ -20,6 +20,12 @@ public class PlayerVisualSelector : MonoBehaviour
         ApplySelectedCharacter();
     }
 
+    //Again once the save is loaded: Awake runs before it and only knows the default character
+    private void Start()
+    {
+        ApplySelectedCharacter();
+    }
+
     public void ApplySelectedCharacter()
     {
         if (animator == null)

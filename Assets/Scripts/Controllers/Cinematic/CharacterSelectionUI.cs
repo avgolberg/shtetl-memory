@@ -6,6 +6,8 @@ public class CharacterSelectionUI : MonoBehaviour
     [SerializeField] private CinematicTextController cinematicController;
     [SerializeField] private PlayerVisualSelector playerVisualSelector;
 
+    public static event System.Action Chosen;
+
     public void Show()
     {
         if (cinematicController != null)
@@ -33,6 +35,7 @@ public class CharacterSelectionUI : MonoBehaviour
             playerVisualSelector.ApplySelectedCharacter();
 
         panel.SetActive(false);
+        Chosen?.Invoke();
 
         if (cinematicController != null)
         {

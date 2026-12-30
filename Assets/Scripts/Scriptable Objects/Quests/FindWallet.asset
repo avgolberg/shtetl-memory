@@ -17,6 +17,8 @@ MonoBehaviour:
   questName: Find wallet
   description: Find the wallet in tree branches
   consumeRequiredItemsOnHandIn: 1
+  optional: 1
+  handInOnComplete: 0
   objectives:
   - objectiveID: 8
     description: Find the wallet in tree branches

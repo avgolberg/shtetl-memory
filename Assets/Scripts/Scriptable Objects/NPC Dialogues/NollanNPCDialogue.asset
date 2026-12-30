@@ -28,28 +28,28 @@ MonoBehaviour:
   questHandInIndex: 0000000000000000
   journalUpdates:
   - trigger: 0
-    topicId:
+    topicId: 
     stageIndex: 0
   - trigger: 0
-    topicId:
+    topicId: 
     stageIndex: 0
   - trigger: 0
-    topicId:
+    topicId: 
     stageIndex: 0
   - trigger: 0
-    topicId:
+    topicId: 
     stageIndex: 0
   - trigger: 0
-    topicId:
+    topicId: 
     stageIndex: 0
   - trigger: 0
-    topicId:
+    topicId: 
     stageIndex: 0
   - trigger: 0
-    topicId:
+    topicId: 
     stageIndex: 0
   - trigger: 0
-    topicId:
+    topicId: 
     stageIndex: 0
   autoProgressDelay: 1.5
   typingSpeed: 0.09
@@ -66,3 +66,12 @@ MonoBehaviour:
   questInProgressIndex: -1
   questCompletedIndex: -1
   repeatDialogueIndex: -1
+  repeatAfterFlag: 
+  lineEvents:
+  - lineIndex: 5
+    setFlags: river_heard
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0

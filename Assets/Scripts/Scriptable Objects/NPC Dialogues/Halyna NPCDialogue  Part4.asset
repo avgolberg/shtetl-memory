@@ -15,12 +15,36 @@ MonoBehaviour:
   npcName: Halyna
   npcPortrait: {fileID: -6471082416391893753, guid: 53d5f5efd048d2d4081b29c56deb11a6, type: 3}
   dialogueLines:
-  - "My friend loved the flowers, by the way!"
-  - "Good luck with your search, dear."
-  autoProgressLines: 0101
-  endDialogueLines: 0001
-  questHandInIndex: 0000
+  - My friend loved the flowers, by the way!
+  - Is there any news, dear?
+  - Feiga. Shapiro. So they had a name.
+  - All my life I said "the people before us".
+  - I will write it down and hang it by the door.
+  - Oh, my dear. Come here.
+  - Then this is your house too. Come any time.
+  - Good luck with your search, dear.
+  autoProgressLines: 0101010101010101
+  endDialogueLines: 0000000001000101
+  questHandInIndex: 0000000000000000
   journalUpdates:
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
   - trigger: 0
     topicId: 
     stageIndex: 0
@@ -41,8 +65,49 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 9d2ad1f2c502baa4a93d95e854c5ba41, type: 3}
   voiceVolume: 0.3
   voicePitch: 0.85
-  choices: []
+  choices:
+  - dialogueIndex: 1
+    choices:
+    - Her name was Feiga Shapiro.
+    - She lived. A family hid her.
+    - Not yet.
+    - Goodbye.
+    nextDialogueIndexes: 02000000050000000700000007000000
+    givesQuest: 00000000
+    requiresFlags:
+    - register_found
+    - letter_read,halyna_told
+    - 
+    - register_found
+    hiddenByFlags:
+    - halyna_told
+    - halyna_lived
+    - register_found
+    - 
   quest: {fileID: 0}
   questInProgressIndex: 0
   questCompletedIndex: 0
-  repeatDialogueIndex: -1
+  repeatDialogueIndex: 1
+  repeatAfterFlag: halyna_done
+  lineEvents:
+  - lineIndex: 0
+    setFlags: halyna_done
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 4
+    setFlags: halyna_told
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 6
+    setFlags: halyna_lived
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0

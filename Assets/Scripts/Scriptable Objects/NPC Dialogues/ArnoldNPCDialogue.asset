@@ -15,13 +15,24 @@ MonoBehaviour:
   npcName: Petro
   npcPortrait: {fileID: 6120914730915384989, guid: bbcd01278b4d12d439f8e5a3980af59f, type: 3}
   dialogueLines:
-  - Hi there!
-  - Are you looking for something?
-  - Yes, you're on the right road.
-  - I just came from there. Good luck!
-  autoProgressLines: 01010101
-  endDialogueLines: 00000001
-  questHandInIndex: 00000000
+  - Hi there! Are you looking for something?
+  - Yes, you're on the right road. Keep going right.
+  - I'm Petro. My family has always lived here.
+  - Hello again! How is it going?
+  - My grandfather did. He was a Petro too.
+  - He worked with a tailor before the war.
+  - He never said much about it. He just looked at the road.
+  - '"Petro''s family hid me." Let me read that again...'
+  - That was my grandfather. He told us only once.
+  - There was a girl in our house. For three years.
+  - If anyone found her, they would all die. They knew that.
+  - He called her Little Bird. I thought it was a story.
+  - So she lived. She really lived!
+  - Thank you. My father should have heard this.
+  - Good luck! The road is easy from here.
+  autoProgressLines: 010101010101010101010101010101
+  endDialogueLines: 000001000000010000000000000101
+  questHandInIndex: 000000000000000000000000000000
   journalUpdates:
   - trigger: 0
     topicId: 
@@ -35,8 +46,41 @@ MonoBehaviour:
   - trigger: 0
     topicId: 
     stageIndex: 0
-  autoProgressDelay: 1.5
-  typingSpeed: 0.1
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  autoProgressDelay: 2.5
+  typingSpeed: 0.045
   voiceSounds:
   - {fileID: 8300000, guid: 303865a4703527249b9a877af1df8ed5, type: 3}
   - {fileID: 8300000, guid: 29993e5c24065594c955b768717c4cf5, type: 3}
@@ -46,11 +90,54 @@ MonoBehaviour:
   voiceVolume: 0.3
   voicePitch: 1.3
   choices:
-  - dialogueIndex: 1
+  - dialogueIndex: 0
     choices:
-    - "Excuse me\u2026 is this the way to Ladanivka?"
-    nextDialogueIndexes: 02000000
+    - Excuse me... is this the way to Ladanivka?
+    nextDialogueIndexes: 01000000
     givesQuest: 00
+    requiresFlags:
+    - 
+    hiddenByFlags:
+    - 
+  - dialogueIndex: 3
+    choices:
+    - I read a letter. It is about your family.
+    - Did you know the Jewish families here?
+    - Goodbye.
+    nextDialogueIndexes: 07000000040000000e000000
+    givesQuest: 000000
+    requiresFlags:
+    - letter_read
+    - 
+    - 
+    hiddenByFlags:
+    - petro_told
+    - petro_asked,letter_read
+    - 
   quest: {fileID: 0}
   questInProgressIndex: -1
   questCompletedIndex: -1
+  repeatDialogueIndex: 3
+  repeatAfterFlag: petro_met
+  lineEvents:
+  - lineIndex: 2
+    setFlags: petro_met
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 6
+    setFlags: petro_asked
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 13
+    setFlags: petro_told
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0

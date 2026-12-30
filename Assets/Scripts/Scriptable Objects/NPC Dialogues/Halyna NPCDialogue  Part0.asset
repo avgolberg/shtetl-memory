@@ -15,12 +15,12 @@ MonoBehaviour:
   npcName: Halyna
   npcPortrait: {fileID: -6471082416391893753, guid: 53d5f5efd048d2d4081b29c56deb11a6, type: 3}
   dialogueLines:
-  - "Oh! You surprised me, dear."
-  - "Not many people come to this street."
-  - "Let me see..."
-  - "Yes, that's my house! Where did you get this photo?"
-  - "Your great-grandmother's? So she lived here once!"
-  - "I'd love to tell you more. But I'm in a hurry."
+  - Oh! You surprised me, dear.
+  - Not many people come to this street.
+  - Let me see...
+  - Yes, that's my house! Where did you get this photo?
+  - Your great-grandmother's? So she lived here once!
+  - I'd love to tell you more. But I'm in a hurry.
   autoProgressLines: 010101010101
   endDialogueLines: 000000000000
   questHandInIndex: 000001000000
@@ -60,15 +60,21 @@ MonoBehaviour:
   choices:
   - dialogueIndex: 1
     choices:
-    - "Sorry. I'm looking for the house in this photo."
+    - Sorry. I'm looking for this house.
     nextDialogueIndexes: 02000000
     givesQuest: 00
+    requiresFlags: []
+    hiddenByFlags: []
   - dialogueIndex: 3
     choices:
-    - "It was my great-grandmother's."
+    - It was my great-grandmother's.
     nextDialogueIndexes: 04000000
     givesQuest: 00
+    requiresFlags: []
+    hiddenByFlags: []
   quest: {fileID: 11400000, guid: 6d875caa4ac6fa7428ab584377017aae, type: 2}
   questInProgressIndex: 0
   questCompletedIndex: 3
   repeatDialogueIndex: -1
+  repeatAfterFlag: 
+  lineEvents: []

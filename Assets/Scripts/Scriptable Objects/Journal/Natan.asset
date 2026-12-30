@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c89ce92c460386d438f3bbb15da08d04, type: 3}
+  m_Name: Natan
+  m_EditorClassIdentifier: Assembly-CSharp::JournalTopicData
+  topicId: natan
+  stages: []
+  flagLines:
+  - flag: notebook_found
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF In 1937 he sewed a wedding dress and took no money."
+  - flag: board_wedding
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF Neighbours paid for the wedding of Rivka and David together."
+  - flag: semen_wrote_name
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF On a gravestone there is only his name and his father's name."
+  - flag: grave_found
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF His stone has two storks. A stork means kindness."
+  flagOnlyTitle: Natan the tailor

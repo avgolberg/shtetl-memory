@@ -9,6 +9,19 @@ public class CinematicSequenceEvents : MonoBehaviour
     [SerializeField] private float fadeDuration = 0.35f;
     [SerializeField] private Quest quest;
 
+    //The memory box of the prologue; done runs when everything in it has been found
+    public void OpenBox(System.Action done)
+    {
+        void Finished()
+        {
+            boxInteraction.OnCompleted -= Finished;
+            QuestController.Instance.StartQuest(quest);
+            done?.Invoke();
+        }
+        boxInteraction.OnCompleted += Finished;
+        boxInteraction.Open();
+    }
+
     public void HandleCustomEvent(string eventId)
     {
         switch (eventId)

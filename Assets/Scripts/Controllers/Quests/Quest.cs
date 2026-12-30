@@ -10,6 +10,7 @@ public class Quest : ScriptableObject
     public string questName;
     public string description;
     public bool consumeRequiredItemsOnHandIn = true;
+    public bool optional; //Side story: never shown as the current goal while a main quest is open
     public bool handInOnComplete; //Leads with no NPC to report to: handed in (and rewarded) as soon as every objective is done
     public List<QuestObjective> objectives;
     public List<QuestReward> questRewards;

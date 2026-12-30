@@ -67,17 +67,32 @@ MonoBehaviour:
     - "That smells wonderful\u2026 is that borscht?"
     nextDialogueIndexes: 01000000
     givesQuest: 00
+    requiresFlags: []
+    hiddenByFlags: []
   - dialogueIndex: 3
     choices:
-    - My great-grandmother made it without meat.
+    - My great-grandma made it without meat.
     nextDialogueIndexes: 04000000
     givesQuest: 00
+    requiresFlags: []
+    hiddenByFlags: []
   - dialogueIndex: 5
     choices:
     - "By the way\u2026 where is the market?"
     nextDialogueIndexes: 06000000
     givesQuest: 00
+    requiresFlags: []
+    hiddenByFlags: []
   quest: {fileID: 0}
   questInProgressIndex: -1
   questCompletedIndex: -1
   repeatDialogueIndex: 7
+  repeatAfterFlag: 
+  lineEvents:
+  - lineIndex: 5
+    setFlags: kashrut_known
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0

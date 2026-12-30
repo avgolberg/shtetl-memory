@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43a8283dea023b04590f80edf7bd90f6, type: 3}
+  m_Name: WhoWasNatan
+  m_EditorClassIdentifier: Assembly-CSharp::Quest
+  questID: Who_was_Natan_full_03
+  giverNpcId: System
+  questName: Who was Natan?
+  description: The same name in two old papers.
+  consumeRequiredItemsOnHandIn: 0
+  optional: 0
+  handInOnComplete: 1
+  objectives:
+  - objectiveID: register_found
+    description: Find Feiga's father in the college register
+    type: 3
+    targetItemType: 4
+    requiredAmount: 1
+    currentAmount: 0
+  - objectiveID: notebook_found
+    description: Find the tailor in the library notebook
+    type: 3
+    targetItemType: 4
+    requiredAmount: 1
+    currentAmount: 0
+  - objectiveID: board_natan
+    description: Connect the two finds in Family Story (B)
+    type: 3
+    targetItemType: 4
+    requiredAmount: 1
+    currentAmount: 0
+  questRewards: []

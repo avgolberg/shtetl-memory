@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5af86c06a1cd5294e909c2ee75d2c673, type: 3}
+  m_Name: Professor NPCDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: Levko
+  npcPortrait: {fileID: -7376690901357878632, guid: a54d7bc3bce7dcb4fb3b48f58b875404, type: 3}
+  dialogueLines:
+  - Careful! Wet paint. No, wait. That one is dry.
+  - I'm Professor Levko. I teach drawing. And paper!
+  - Now, where are my glasses? How can I help you?
+  - Let me see... Yes! That is our big window.
+  - Before the war, this was a Jewish school.
+  - Boys and girls learned together, in Yiddish.
+  - Almost every child could read. People were proud of it.
+  - Nothing is left of the school. Only one old register.
+  - It is in the cupboard. I copied the names. Go on, look.
+  - Feiga! In Yiddish it means a bird.
+  - And a tailor's daughter. He may be in other old papers.
+  - Nadiia in the library knows them all.
+  - Oh! Give it here. Crooked. And beautiful!
+  - Jews had this art too. It is called reyzele, little rose.
+  - In our villages, women cut them. There, men and schoolboys.
+  - They put them in the windows for a holiday, Shavuot.
+  - Two peoples, and the same pair of scissors.
+  - If you see my glasses, tell them I'm worried.
+  autoProgressLines: 010101010101010101010101010101010101
+  endDialogueLines: 000000000000000001000001000000000101
+  questHandInIndex: 000000000000000000000000000000000000
+  journalUpdates:
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  autoProgressDelay: 2.5
+  typingSpeed: 0.042
+  voiceSounds:
+  - {fileID: 8300000, guid: 303865a4703527249b9a877af1df8ed5, type: 3}
+  - {fileID: 8300000, guid: 29993e5c24065594c955b768717c4cf5, type: 3}
+  - {fileID: 8300000, guid: 4a0c200dd2b51a443849c45e25d7e09f, type: 3}
+  - {fileID: 8300000, guid: 88e45f7191f80b04895ded065563c11f, type: 3}
+  - {fileID: 8300000, guid: cefd406c536fc1749b2b45da5a259427, type: 3}
+  voiceVolume: 0.3
+  voicePitch: 1.05
+  choices:
+  - dialogueIndex: 2
+    choices:
+    - 'This class photo: was it taken here?'
+    - What was here before the college?
+    - I found her! Feiga Shapiro.
+    - Look, I made a vytynanka!
+    - Goodbye.
+    nextDialogueIndexes: 0300000004000000090000000c00000011000000
+    givesQuest: 0000000000
+    requiresFlags:
+    - house_finds_seen
+    - 
+    - register_found
+    - vytynanka_made
+    - 
+    hiddenByFlags:
+    - school_known
+    - school_known
+    - prof_told_found
+    - prof_saw_vytynanka
+    - 
+  quest: {fileID: 0}
+  questInProgressIndex: 0
+  questCompletedIndex: 0
+  repeatDialogueIndex: 2
+  repeatAfterFlag: prof_met
+  lineEvents:
+  - lineIndex: 1
+    setFlags: prof_met
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 8
+    setFlags: school_known
+    completeObjective: 
+    reachLocation: school
+    startQuest: {fileID: 11400000, guid: a1b09e17a756198429ed70dbc39b142a, type: 2}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 11
+    setFlags: prof_told_found
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 16
+    setFlags: prof_saw_vytynanka
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0

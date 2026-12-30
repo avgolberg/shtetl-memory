@@ -32,3 +32,6 @@ Assets/Sprites/Characters Assets/EasyChara Paid
 
 # Location capture output (Shtetl/Capture Locations)
 Snapshots/
+
+__pycache__/
+ArtInbox/

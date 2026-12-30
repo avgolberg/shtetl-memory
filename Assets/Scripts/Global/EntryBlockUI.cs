@@ -10,7 +10,7 @@ public class EntryBlockUI : MonoBehaviour
 
     public void Setup(string title, List<string> lines)
     {
-        titleText.text = title;
+        titleText.text = Loc.T(title);
 
         foreach (Transform child in linesContainer)
         {
@@ -21,7 +21,7 @@ public class EntryBlockUI : MonoBehaviour
         {
             GameObject lineGO = Instantiate(linePrefab, linesContainer);
             TMP_Text lineText = lineGO.GetComponent<TMP_Text>();
-            lineText.text = line;
+            lineText.text = Loc.T(line);
         }
     }
 }

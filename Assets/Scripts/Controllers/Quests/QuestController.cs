@@ -37,7 +37,7 @@ public class QuestController : MonoBehaviour
         bool alreadySolved = quest.handInOnComplete && progress.IsCompleted;
         if (!alreadySolved && ItemPickupUIController.Instance != null)
         {
-            ItemPickupUIController.Instance.ShowItemPickup("New quest: \n" + quest.questName, questIcon);
+            ItemPickupUIController.Instance.ShowItemPickup(Loc.T("New quest:") + "\n" + Loc.T(quest.questName), questIcon);
         }
 
         HandInFinishedLeads(true);
@@ -99,7 +99,7 @@ public class QuestController : MonoBehaviour
             HandInQuest(quest.questID);
             if (notify && ItemPickupUIController.Instance != null)
             {
-                ItemPickupUIController.Instance.ShowItemPickup("Quest completed: \n" + quest.questName, questIcon);
+                ItemPickupUIController.Instance.ShowItemPickup(Loc.T("Quest completed:") + "\n" + Loc.T(quest.questName), questIcon);
             }
         }
     }
@@ -321,7 +321,7 @@ public class QuestController : MonoBehaviour
 
             foreach (var objective in quest.objectives)
             {
-                lines.Add($"{objective.description} ({objective.currentAmount}/{objective.requiredAmount})"); //Collect 5 Potions (0/5)
+                lines.Add($"{Loc.T(objective.description)} ({objective.currentAmount}/{objective.requiredAmount})"); //Collect 5 Potions (0/5)
             }
 
             EntryBlockUI entry = Instantiate(entryPrefab, listContent);

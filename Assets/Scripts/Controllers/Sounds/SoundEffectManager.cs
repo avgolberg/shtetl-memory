@@ -147,6 +147,19 @@ public class SoundEffectManager : MonoBehaviour
             musicAudioSource.volume = musicTargetVolume * musicVolume;
     }
     
+    //Settings screen: change by a step; the sliders of the journal menu follow
+    public static void ChangeVolumes(float sfxStep, float musicStep)
+    {
+        sfxVolume = Mathf.Clamp01(Mathf.Round((sfxVolume + sfxStep) * 10f) / 10f);
+        musicVolume = Mathf.Clamp01(Mathf.Round((musicVolume + musicStep) * 10f) / 10f);
+        if (Instance != null)
+        {
+            Instance.sfxSlider.SetValueWithoutNotify(sfxVolume);
+            Instance.musicSlider.SetValueWithoutNotify(musicVolume);
+        }
+        SetMusicVolume();
+    }
+
     public static void InitializeVolumes(float loadedSfx, float loadedMusic)
     {
         sfxVolume = loadedSfx;

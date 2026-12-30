@@ -13,7 +13,13 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float stepIntervalWalk = 0.7f;  
     [SerializeField] float stepIntervalRun = 0.45f;
 
+    [Header("Running (Shift or the left trigger)")]
+    [SerializeField] float runFactor = 1.7f;
+
+    public static PlayerMovement Current { get; private set; }
     Vector2 moveInput;
+    float Speed => moveSpeed * (Running ? runFactor : 1f);
+    static bool Running => Keyboard.current?.shiftKey.isPressed == true || Gamepad.current?.leftTrigger.isPressed == true;
     Rigidbody2D rb;
     Animator animator;
     Vector3 baseScale;
@@ -22,6 +28,7 @@ public class PlayerMovement : MonoBehaviour
    
     void Awake()
     {
+        Current = this;
         baseScale = transform.localScale;
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
@@ -58,7 +65,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Move()
     {
-        float targetX = moveInput.x * moveSpeed;
+        float targetX = moveInput.x * Speed;
         float newX = Mathf.MoveTowards(rb.linearVelocity.x, targetX, accel * Time.fixedDeltaTime);
         if (Mathf.Abs(newX) < stopThreshold) newX = 0f;
 

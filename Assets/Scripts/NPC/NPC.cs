@@ -138,7 +138,7 @@ public class NPC : MonoBehaviour, IInteractable
         isDialogueActive = true;
         isChoosing = false;
 
-        dialogueUI.SetNPCInfo(dialogueData.npcName, dialogueData.npcPortrait);
+        dialogueUI.SetNPCInfo(Loc.T(dialogueData.npcName), dialogueData.npcPortrait);
         dialogueUI.ShowDialogueUI(true);
         PauseController.SetPause(true);
 
@@ -171,8 +171,9 @@ public class NPC : MonoBehaviour, IInteractable
             yield break;
 
         isTyping = true;
-        string line = dialogueData.dialogueLines[dialogueIndex];
+        string line = Loc.T(dialogueData.dialogueLines[dialogueIndex]);
         dialogueUI.SetDialogueText(line, true);
+        int skipped = 0;
 
         for (int i = 0; i < line.Length; i++)
         {
@@ -193,7 +194,8 @@ public class NPC : MonoBehaviour, IInteractable
 
                 nextVoiceTime = Time.unscaledTime + Random.Range(0.04f, 0.08f);
             }
-            yield return new WaitForSecondsRealtime(dialogueData.typingSpeed * PauseAfter(letter, line, i));
+            float delay = dialogueData.typingSpeed * Prefs.TypingFactor * PauseAfter(letter, line, i);
+            if (delay > 0f || ++skipped % 20 == 0) yield return new WaitForSecondsRealtime(delay);
         }
 
         isTyping = false;
@@ -215,7 +217,7 @@ public class NPC : MonoBehaviour, IInteractable
             return;
 
         // Auto progress
-        if (dialogueData.autoProgressLines.Length > dialogueIndex &&
+        if (Prefs.AutoContinue && dialogueData.autoProgressLines.Length > dialogueIndex &&
             dialogueData.autoProgressLines[dialogueIndex])
         {
             if (autoProgressCoroutine != null)
@@ -269,7 +271,7 @@ public class NPC : MonoBehaviour, IInteractable
                 StopCoroutine(typingCoroutine);
                 typingCoroutine = null;
             }
-            dialogueUI.SetDialogueText(dialogueData.dialogueLines[dialogueIndex]);
+            dialogueUI.SetDialogueText(Loc.T(dialogueData.dialogueLines[dialogueIndex]));
             isTyping = false;
 
             OnLineShown();
@@ -380,7 +382,7 @@ public class NPC : MonoBehaviour, IInteractable
             bool givesQuest = choice.givesQuest != null && i < choice.givesQuest.Length && choice.givesQuest[i];
 
             dialogueUI.CreateChoiceButton(
-                choice.choices[i],
+                Loc.T(choice.choices[i]),
                 () => ChooseOption(nextIndex, givesQuest)
             );
             shown++;
@@ -468,7 +470,9 @@ public class NPC : MonoBehaviour, IInteractable
 
     IEnumerator AutoProgress()
     {
-        yield return new WaitForSecondsRealtime(dialogueData.autoProgressDelay);
+        //Time to read: at least the character's own pause, longer for long lines and slow text
+        float reading = 1.2f + 0.06f * dialogueData.dialogueLines[dialogueIndex].Length;
+        yield return new WaitForSecondsRealtime(Mathf.Max(dialogueData.autoProgressDelay, reading) * Mathf.Max(0.8f, Prefs.TypingFactor));
 
         autoProgressCoroutine = null;
 

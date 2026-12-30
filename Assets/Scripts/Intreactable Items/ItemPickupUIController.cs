@@ -29,7 +29,7 @@ public class ItemPickupUIController : MonoBehaviour
     public void ShowItemPickup(string itemName, Sprite itemIcon)
     {
         GameObject newPopup = Instantiate(popupPrefab, transform);
-        newPopup.GetComponentInChildren<TMP_Text>().text = itemName;
+        newPopup.GetComponentInChildren<TMP_Text>().text = Loc.T(itemName);
 
         Image itemImage = newPopup.transform.Find("ItemIcon")?.GetComponent<Image>();
         if (itemImage)

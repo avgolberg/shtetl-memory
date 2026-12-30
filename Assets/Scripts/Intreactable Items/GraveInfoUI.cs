@@ -100,14 +100,14 @@ public class GraveInfoUI : MonoBehaviour
         }
 
         if (symbolTitleText != null)
-            symbolTitleText.text = symbolTitle;
+            symbolTitleText.text = Loc.T(symbolTitle);
 
         if (descriptionText != null)
-            descriptionText.text = description;
+            descriptionText.text = Loc.T(description);
 
         if (imageOverlayText != null)
         {
-            imageOverlayText.text = imageText ?? "";
+            imageOverlayText.text = Loc.T(imageText ?? "");
             imageOverlayText.gameObject.SetActive(!string.IsNullOrEmpty(imageText));
             PlaceOverlay(imageTextArea);
         }
@@ -117,7 +117,7 @@ public class GraveInfoUI : MonoBehaviour
         keyRunsAction = !string.IsNullOrEmpty(actionLabel);
 
         if (actionButtonText != null)
-            actionButtonText.text = keyRunsAction ? actionLabel : defaultActionLabel;
+            actionButtonText.text = keyRunsAction ? Loc.T(actionLabel) : defaultActionLabel;
 
         if (readLetterButton != null)
         {

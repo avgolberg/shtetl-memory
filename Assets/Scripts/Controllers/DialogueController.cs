@@ -29,10 +29,16 @@ public class DialogueController : MonoBehaviour
     {
         if (ActiveNPC == null || Keyboard.current == null) return;
 
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (Keyboard.current.spaceKey.wasPressedThisFrame || Gamepad.current?.buttonSouth.wasPressedThisFrame == true)
             ActiveNPC.Advance();
+        for (int i = 0; i < Mathf.Min(9, choiceContainer.childCount); i++) //1–9 pick an answer
+            if (Keyboard.current[Key.Digit1 + i].wasPressedThisFrame && choiceContainer.GetChild(i).TryGetComponent(out Button answer))
+            {
+                answer.onClick.Invoke();
+                return;
+            }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        else if (Keyboard.current.f8Key.wasPressedThisFrame)
+        if (Keyboard.current.f8Key.wasPressedThisFrame)
             ActiveNPC.DevSkipToChoiceOrEnd();
 #endif
     }

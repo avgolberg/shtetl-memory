@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c89ce92c460386d438f3bbb15da08d04, type: 3}
+  m_Name: Feiga
+  m_EditorClassIdentifier: Assembly-CSharp::JournalTopicData
+  topicId: feiga
+  stages: []
+  flagLines:
+  - flag: board_home
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF The house in her photo was really her home."
+  - flag: board_habits
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF Her habits were Jewish traditions. She kept them in secret."
+  - flag: register_found
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF In the class register of 1932: Feiga Shapiro, born in 1922."
+  - flag: board_name
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF Faina was Feiga. In Yiddish, Feiga means a bird."
+  - flag: board_natan
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF Her father was Natan ben Shlomo Shapiro, a tailor."
+  - flag: letter_read
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF Petro's family hid her for three years. She never came back."
+  - flag: board_saved
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF Petro on the forest road is the grandson of that Petro."
+  flagOnlyTitle: My great-grandmother

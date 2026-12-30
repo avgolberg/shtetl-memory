@@ -147,6 +147,8 @@ public class CinematicTextController : MonoBehaviour
         playRoutine = StartCoroutine(PlayRoutine());
     }
 
+    public bool IsPlaying => isPlaying;
+
     public void ResumeAfterExternalAction()
     {
         waitingForExternalContinue = false;
@@ -260,7 +262,7 @@ public class CinematicTextController : MonoBehaviour
         isTyping = true;
         isFastForwarding = false;
 
-        string trimmedLine = line.Trim();
+        string trimmedLine = Loc.T(line.Trim());
         activeText.text = string.Empty;
         nextVoiceTime = Time.unscaledTime;
 
@@ -271,11 +273,12 @@ public class CinematicTextController : MonoBehaviour
 
             TryPlayVoice(letter);
 
+            if (Prefs.TypingFactor <= 0f) isFastForwarding = true;
             float currentDelay = isFastForwarding
                 ? Mathf.Max(typingSpeed / fastTypingMultiplier, minFastTypingDelay)
-                : typingSpeed;
+                : typingSpeed * Prefs.TypingFactor;
 
-            yield return new WaitForSecondsRealtime(currentDelay);
+            if (!isFastForwarding || i % 12 == 0) yield return new WaitForSecondsRealtime(currentDelay);
         }
 
         activeText.text = trimmedLine;
@@ -292,7 +295,7 @@ public class CinematicTextController : MonoBehaviour
         isTyping = true;
         isFastForwarding = false;
 
-        string trimmedLine = line.Trim();
+        string trimmedLine = Loc.T(line.Trim());
 
         if (!string.IsNullOrEmpty(activeText.text))
             activeText.text += "\n\n";
@@ -306,11 +309,12 @@ public class CinematicTextController : MonoBehaviour
 
             TryPlayVoice(letter);
 
+            if (Prefs.TypingFactor <= 0f) isFastForwarding = true;
             float currentDelay = isFastForwarding
                 ? Mathf.Max(typingSpeed / fastTypingMultiplier, minFastTypingDelay)
-                : typingSpeed;
+                : typingSpeed * Prefs.TypingFactor;
 
-            yield return new WaitForSecondsRealtime(currentDelay);
+            if (!isFastForwarding || i % 12 == 0) yield return new WaitForSecondsRealtime(currentDelay);
         }
 
         isTyping = false;

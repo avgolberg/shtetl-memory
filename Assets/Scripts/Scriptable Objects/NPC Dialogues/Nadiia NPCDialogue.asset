@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5af86c06a1cd5294e909c2ee75d2c673, type: 3}
+  m_Name: Nadiia NPCDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: Nadiia
+  npcPortrait: {fileID: 2665691335431855660, guid: 9ca110257fe286f46b44b57e60b12952, type: 3}
+  dialogueLines:
+  - Shh! Oh, there's nobody here. Speak freely.
+  - I'm Nadiia. I have read everything on these shelves.
+  - Only not the top one. My knees are against it.
+  - What are you looking for, dear?
+  - The heart of help. That is what people called it.
+  - They collected money here, for widows and poor brides.
+  - Whole families lived through the winter because of it.
+  - Then you need the little notebook.
+  - We have one thing. It has no author and no title.
+  - By 1937 the charity was closed. But people still helped.
+  - And somebody wrote it all down, for themselves.
+  - It is on the reading table. Turn the pages gently.
+  - '"He took no money." I like this man.'
+  - Ben Shlomo means the son of Shlomo.
+  - Put it next to the other things you have found.
+  - Come back. The books get lonely.
+  autoProgressLines: 01010101010101010101010101010101
+  endDialogueLines: 00000000000001000000000100000101
+  questHandInIndex: 00000000000000000000000000000000
+  journalUpdates:
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  autoProgressDelay: 2.5
+  typingSpeed: 0.052
+  voiceSounds:
+  - {fileID: 8300000, guid: 107bcd6a36e288644893e2bd78e0d553, type: 3}
+  - {fileID: 8300000, guid: 9577fc1aa39f43e4b8935c8663e9a62f, type: 3}
+  - {fileID: 8300000, guid: 015808df0c57a7540bf604389b0697eb, type: 3}
+  - {fileID: 8300000, guid: 802741afe8d9ff34db8f19ad8a208bd7, type: 3}
+  - {fileID: 8300000, guid: deeb8bd54d5ef7d429721250303bdbea, type: 3}
+  voiceVolume: 0.3
+  voicePitch: 1.05
+  choices:
+  - dialogueIndex: 3
+    choices:
+    - Who helped with a wedding in 1937?
+    - Is there anything from before the war?
+    - What was this house before?
+    - I found Natan the tailor.
+    - Goodbye.
+    nextDialogueIndexes: 0700000008000000040000000c0000000f000000
+    givesQuest: 0000000000
+    requiresFlags:
+    - semen_wedding_told
+    - 
+    - 
+    - notebook_found
+    - 
+    hiddenByFlags:
+    - nadiia_notebook
+    - nadiia_notebook,semen_wedding_told
+    - nadiia_house
+    - nadiia_natan
+    - 
+  quest: {fileID: 0}
+  questInProgressIndex: 0
+  questCompletedIndex: 0
+  repeatDialogueIndex: 3
+  repeatAfterFlag: nadiia_met
+  lineEvents:
+  - lineIndex: 2
+    setFlags: nadiia_met
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 6
+    setFlags: nadiia_house
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 11
+    setFlags: nadiia_notebook
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 14
+    setFlags: nadiia_natan
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0

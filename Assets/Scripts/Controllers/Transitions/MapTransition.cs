@@ -46,10 +46,16 @@ public class MapTransition : MonoBehaviour, IInteractable
 
     async void FadeTransition(GameObject player)
     {
+        await Travel(player, targetLocation, teleportTargetPosition, confiner);
+    }
+
+    //Fade out, move the player to another location, fade in (doors, roads and the town map)
+    public static async System.Threading.Tasks.Task Travel(GameObject player, Location targetLocation, Transform teleportTargetPosition, CinemachineConfiner2D confiner)
+    {
         PauseController.SetPause(true);
 
         await ScreenFader.Instance.FadeOut();
-        if (!this || player == null) return; //Play Mode stopped during the fade
+        if (player == null || targetLocation == null) return; //Play Mode stopped during the fade
         SoundEffectManager.PlayMusic(targetLocation.MusicClip, targetLocation.MusicVolume, targetLocation.MusicFadeDuration);
 
         targetLocation.ApplyToCamera(confiner);
@@ -61,8 +67,10 @@ public class MapTransition : MonoBehaviour, IInteractable
         ScreenFader.Instance.SnapCameraToTarget(player.transform);
 
         await ScreenFader.Instance.FadeIn();
-        if (!this) return;
+        if (player == null) return;
         SaveController.Instance.SetCurrentLocation(targetLocation);
+        StoryDirector.MarkVisited();
+        if (StoryDirector.Instance != null) StoryDirector.Instance.SaveSoon();
         PauseController.SetPause(false);
     }
 

@@ -17,6 +17,8 @@ MonoBehaviour:
   questName: 'Lead: the school'
   description: Find the school from the old class photo.
   consumeRequiredItemsOnHandIn: 0
+  optional: 0
+  handInOnComplete: 1
   objectives:
   - objectiveID: school
     description: Find the school from the photo
