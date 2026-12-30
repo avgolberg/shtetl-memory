@@ -137,7 +137,8 @@ public class DialogueController : MonoBehaviour
         {
             0 => 50f,
             1 or 2 => 75f,
-            _ => 115f
+            3 => 115f,
+            _ => 115f + 45f * (choiceCount - 3) //Each further 40 px button (+5 spacing) grows the list downwards
         };
         StartCoroutine(MovePanel(y));
     }

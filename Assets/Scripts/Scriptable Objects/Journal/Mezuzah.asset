@@ -25,3 +25,17 @@ MonoBehaviour:
     - "\u25CF It is called a mezuzah."
     - "\u25CF It marks the home as a Jewish home."
     - "\u25CF It connects daily life with tradition."
+  flagLines:
+  - flag: hoc_clue_doorpost
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF The House of Culture has a slanted groove on its doorpost."
+  - flag: hoc_clue_doorpost
+    requiresFlags: 
+    hiddenByFlags: hoc_synagogue_revealed
+    line: "\u25CF What was fixed there once?"
+  - flag: hoc_clue_doorpost
+    requiresFlags: hoc_synagogue_revealed
+    hiddenByFlags: 
+    line: "\u25CF It was probably for a mezuzah."
+  flagOnlyTitle: A slanted groove

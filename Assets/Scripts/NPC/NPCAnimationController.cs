@@ -28,7 +28,22 @@ public class NPCAnimationController : MonoBehaviour
 
     public void SetState(AnimState state)
     {
+        //A character-kit body with its own controller (e.g. Oksana's) has no animState: it keeps its own idle
+        //instead of logging a warning every physics frame
+        if (!HasStateParameter()) return;
         animator.SetInteger(AnimStateHash, (int)state);
+    }
+
+    private bool? hasStateParameter;
+
+    private bool HasStateParameter()
+    {
+        if (hasStateParameter == null && animator != null && animator.runtimeAnimatorController != null)
+        {
+            hasStateParameter = System.Array.Exists(animator.parameters,
+                p => p.nameHash == AnimStateHash && p.type == AnimatorControllerParameterType.Int);
+        }
+        return hasStateParameter == true;
     }
 
     public void SetDefaultIdleState(AnimState state, bool applyNow = true)

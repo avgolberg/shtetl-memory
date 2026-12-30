@@ -32,6 +32,9 @@ public class GraveInfoUI : MonoBehaviour
     private bool isOpen;
     public bool IsOpen => isOpen;
 
+    private Vector2 overlayAnchorMin, overlayAnchorMax; //The overlay's own area (the invitation card), kept for pages without one
+    private bool overlayAreaStored;
+
     private void Awake()
     {
         Instance = this;
@@ -79,8 +82,10 @@ public class GraveInfoUI : MonoBehaviour
     //actionLabel: text for the action button (e.g. "Next"); when set, E also runs the action instead of closing.
     //closedAction: runs when the player closes the popup without using the action button.
     //imageText: optional text printed on the image.
+    //imageTextArea: optional area for it, as fractions of the image (x, y from the bottom left); empty: the default area.
     public void Show(Sprite image, string symbolTitle, string description, System.Action letterAction = null,
-                     string actionLabel = null, System.Action closedAction = null, string imageText = null)
+                     string actionLabel = null, System.Action closedAction = null, string imageText = null,
+                     Rect imageTextArea = default)
     {
         if (panel == null)
         {
@@ -104,6 +109,7 @@ public class GraveInfoUI : MonoBehaviour
         {
             imageOverlayText.text = imageText ?? "";
             imageOverlayText.gameObject.SetActive(!string.IsNullOrEmpty(imageText));
+            PlaceOverlay(imageTextArea);
         }
 
         currentLetterAction = letterAction;
@@ -169,6 +175,22 @@ public class GraveInfoUI : MonoBehaviour
         var panelRect = (RectTransform)panel.transform;
         float imageBlock = image != null ? imageHeight + ImageTitleGap : 0f;
         panelRect.sizeDelta = new Vector2(panelRect.sizeDelta.x, titleY + title.sizeDelta.y + imageBlock + TopPadding);
+    }
+
+    private void PlaceOverlay(Rect area)
+    {
+        RectTransform rect = imageOverlayText.rectTransform;
+        if (!overlayAreaStored)
+        {
+            overlayAnchorMin = rect.anchorMin;
+            overlayAnchorMax = rect.anchorMax;
+            overlayAreaStored = true;
+        }
+
+        bool custom = area.width > 0f && area.height > 0f;
+        rect.anchorMin = custom ? area.min : overlayAnchorMin;
+        rect.anchorMax = custom ? area.max : overlayAnchorMax;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
     }
 
     private void OnReadLetterClicked()

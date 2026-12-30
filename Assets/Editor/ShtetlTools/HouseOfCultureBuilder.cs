@@ -39,9 +39,9 @@ public static class HouseOfCultureBuilder
     const float ExitX = 1.1f, ExitWidth = 2.6f, DoorHeight = 6.5f, ArrivalX = 6f;
     const float BalconyEnd = 17.8f, BalconyFloorFromTop = 0.4f; //Its underside clears the doorways
     const float OksanaFrom = 8.5f, OksanaTo = 12.1f; //Clear of the arrival point, so her talk zone won't overlap it
-    const float BookFrom = 13.2f, BookTo = 15.6f;
+    const float BookFrom = 54.3f, BookTo = 56.7f; //By the stage (layout refinement 2026-11-04)
     const float ArchFrom = 17f, ArchTo = 19.5f;
-    const float WorkshopFrom = 23.5f, WorkshopTo = 29.2f;
+    const float WorkshopFrom = 28.65f, WorkshopTo = 34.35f; //Mid-hall (layout refinement 2026-11-04)
     static readonly float[] WindowX = { 27.7f, 42f, 50f }; //The second hall window has its lower third bricked up
     const float WindowWidth = 3.2f, WindowBottom = 3f, WindowHeight = 10.5f;
     const float ChairsFrom = 39f, ChairsTo = 55f;
@@ -195,7 +195,7 @@ public static class HouseOfCultureBuilder
         Block(group, "PH_Inner Arch West Jamb", square, X(ArchFrom + 0.4f), FloorY, 0.8f, balconyY - 0.8f - FloorY, PlasterColor, "Background", 3);
         Block(group, "PH_Inner Arch East Jamb", square, X(ArchTo - 0.4f), FloorY, 0.8f, balconyY - 0.8f - FloorY, PlasterColor, "Background", 3);
         Label(group, "balcony (former women's gallery?)", X(BalconyEnd / 2f), balconyY + 2.2f, BalconyEnd);
-        Label(group, "inner arch\n(groove)", X((ArchFrom + ArchTo) / 2f), FloorY + 7f, 5f);
+        Label(group, "inner arch",X((ArchFrom + ArchTo) / 2f), FloorY + 7f, 5f);
 
         //Hall: tall windows (the first lights the workshop nook), chairs, stage, plastered arch above it
         for (int i = 0; i < WindowX.Length; i++)

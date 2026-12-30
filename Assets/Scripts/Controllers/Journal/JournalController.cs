@@ -11,12 +11,37 @@ public class JournalController : MonoBehaviour
 
     private readonly Dictionary<string, JournalTopicRuntime> unlockedTopics = new();
 
+    private readonly Dictionary<string, int> notifiedFrame = new(); //One popup per topic and frame
+
+    public Sprite JournalIcon => journalIcon;
+
     private void Awake()
     {
         Instance = this;
+        SaveController.FlagSet += OnFlagSet; //Also while the journal page is hidden
+    }
+
+    private void OnDestroy()
+    {
+        SaveController.FlagSet -= OnFlagSet;
     }
 
     public void UnlockOrUpdateTopic(string topicId, int stageIndex)
+    {
+        ApplyStage(topicId, stageIndex, true);
+    }
+
+    //Moves a topic on to a stage, filling in the stages before it (one popup, for the last one)
+    public void AdvanceTopicTo(string topicId, int stageIndex)
+    {
+        int from = unlockedTopics.TryGetValue(topicId, out var runtime) ? runtime.currentStage + 1 : 0;
+        for (int i = from; i <= stageIndex; i++)
+        {
+            ApplyStage(topicId, i, i == stageIndex);
+        }
+    }
+
+    private void ApplyStage(string topicId, int stageIndex, bool notify)
     {
         JournalTopicData topicData = allTopics.Find(t => t.topicId == topicId);
         if (topicData == null) return;
@@ -37,7 +62,7 @@ public class JournalController : MonoBehaviour
             };
 
             unlockedTopics.Add(topicId, runtime);
-            ItemPickupUIController.Instance?.ShowItemPickup(stageData.title, journalIcon);
+            if (notify) Notify(topicId, stageData.title);
             UpdateUI();
             return;
         }
@@ -58,7 +83,7 @@ public class JournalController : MonoBehaviour
                 runtime.lines.Add(line);
         }
 
-        ItemPickupUIController.Instance?.ShowItemPickup(newStage.title, journalIcon);
+        if (notify) Notify(topicId, newStage.title);
         UpdateUI();
     }
 
@@ -89,9 +114,79 @@ public class JournalController : MonoBehaviour
         foreach (var pair in unlockedTopics)
         {
             JournalTopicRuntime topic = pair.Value;
+            JournalTopicData topicData = allTopics.Find(t => t.topicId == topic.topicId);
+            List<string> lines = new(topic.lines);
+            lines.AddRange(VisibleFlagLines(topicData));
+
             EntryBlockUI entry = Instantiate(entryPrefab, listContent);
-            entry.Setup(topic.currentTitle, topic.lines);
+            entry.Setup(topic.currentTitle, lines);
         }
+
+        //Topics known so far only from clues (no stage unlocked yet)
+        foreach (JournalTopicData topicData in allTopics)
+        {
+            if (topicData == null || unlockedTopics.ContainsKey(topicData.topicId) || string.IsNullOrEmpty(topicData.flagOnlyTitle))
+                continue;
+
+            List<string> lines = VisibleFlagLines(topicData);
+            if (lines.Count == 0) continue;
+
+            EntryBlockUI entry = Instantiate(entryPrefab, listContent);
+            entry.Setup(topicData.flagOnlyTitle, lines);
+        }
+    }
+
+    private static List<string> VisibleFlagLines(JournalTopicData topicData)
+    {
+        List<string> lines = new();
+        if (topicData == null || topicData.flagLines == null || SaveController.Instance == null) return lines;
+
+        foreach (JournalFlagLine flagLine in topicData.flagLines)
+        {
+            if (IsVisible(flagLine) && !lines.Contains(flagLine.line))
+                lines.Add(flagLine.line);
+        }
+        return lines;
+    }
+
+    private static bool IsVisible(JournalFlagLine flagLine)
+    {
+        SaveController save = SaveController.Instance;
+        return flagLine != null && !string.IsNullOrEmpty(flagLine.line) &&
+               save.HasFlag(flagLine.flag) && save.HasAllFlags(flagLine.requiresFlags) && !save.HasAnyFlag(flagLine.hiddenByFlags);
+    }
+
+    //A new story flag may show clue lines: a popup names each topic that gained one
+    private void OnFlagSet(string flag)
+    {
+        bool changed = false;
+        foreach (JournalTopicData topicData in allTopics)
+        {
+            if (topicData == null || topicData.flagLines == null) continue;
+
+            bool gained = topicData.flagLines.Exists(l => IsVisible(l) &&
+                (l.flag == flag || ListsFlag(l.requiresFlags, flag)));
+            if (!gained) continue;
+
+            changed = true;
+            string title = unlockedTopics.TryGetValue(topicData.topicId, out var runtime) ? runtime.currentTitle : topicData.flagOnlyTitle;
+            if (!string.IsNullOrEmpty(title)) Notify(topicData.topicId, title);
+        }
+
+        if (changed) UpdateUI();
+    }
+
+    private static bool ListsFlag(string flags, string flag)
+    {
+        return !string.IsNullOrEmpty(flags) && System.Array.Exists(flags.Split(','), f => f.Trim() == flag);
+    }
+
+    private void Notify(string topicId, string title)
+    {
+        if (notifiedFrame.TryGetValue(topicId, out int frame) && frame == Time.frameCount) return;
+
+        notifiedFrame[topicId] = Time.frameCount;
+        ItemPickupUIController.Instance?.ShowItemPickup(title, journalIcon);
     }
 
     public List<JournalTopicSaveData> GetSaveData()

@@ -49,6 +49,7 @@ public class MapTransition : MonoBehaviour, IInteractable
         PauseController.SetPause(true);
 
         await ScreenFader.Instance.FadeOut();
+        if (!this || player == null) return; //Play Mode stopped during the fade
         SoundEffectManager.PlayMusic(targetLocation.MusicClip, targetLocation.MusicVolume, targetLocation.MusicFadeDuration);
 
         targetLocation.ApplyToCamera(confiner);
@@ -60,6 +61,7 @@ public class MapTransition : MonoBehaviour, IInteractable
         ScreenFader.Instance.SnapCameraToTarget(player.transform);
 
         await ScreenFader.Instance.FadeIn();
+        if (!this) return;
         SaveController.Instance.SetCurrentLocation(targetLocation);
         PauseController.SetPause(false);
     }

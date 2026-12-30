@@ -19,3 +19,9 @@ MonoBehaviour:
     - "\u25CF I made a vytynanka, a Ukrainian papercut."
     - "\u25CF You fold the paper and cut one half."
     - "\u25CF Unfolded, it shows a tree of life with birds."
+  flagLines:
+  - flag: oksana_saw_vytynanka
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF Oksana says: show it to the professor at the art college."
+  flagOnlyTitle: 

@@ -17,6 +17,7 @@ MonoBehaviour:
   questName: 'Lead: the synagogue'
   description: Find the synagogue from the wedding invitation.
   consumeRequiredItemsOnHandIn: 0
+  handInOnComplete: 1
   objectives:
   - objectiveID: synagogue
     description: Find the synagogue

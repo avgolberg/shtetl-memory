@@ -17,6 +17,14 @@ public class SaveController : MonoBehaviour
     private List<string> storyFlags = new();
     private HashSet<string> storyFlagsSet = new();
     public bool HasSeenIntro { get; private set; }
+    public Location CurrentLocation => currentLocation;
+
+    //A story flag was set for the first time during play (not when a save is loaded); the journal shows new clues with it
+    public static event System.Action<string> FlagSet;
+
+#if UNITY_EDITOR
+    public const string TestSavePathKey = "Shtetl.TestSavePath"; //SessionState key (editor only)
+#endif
 
     void Awake()
     {
@@ -29,6 +37,11 @@ public class SaveController : MonoBehaviour
         Instance = this;
 
         saveLocation = Path.Combine(Application.persistentDataPath, "saveData.json");
+#if UNITY_EDITOR
+        //Automated play tests use a save file of their own, never the player's
+        string testSave = UnityEditor.SessionState.GetString(TestSavePathKey, "");
+        if (!string.IsNullOrEmpty(testSave)) saveLocation = testSave;
+#endif
         LoadGame();
     }
 
@@ -89,8 +102,10 @@ public class SaveController : MonoBehaviour
             LoadCollectedItemIds(saveData.collectedItemIds);
             LoadOpenedChestIds(saveData.openedChestIds);
             LoadStoryFlags(saveData.storyFlags); //Before quests: custom objectives are completed from the flags
+            //Before the quests too: a quest completed from the flags may be handed in while loading
+            QuestController.Instance.handinQuestIDs = saveData.handinQuestIDs ?? new List<string>();
             QuestController.Instance.LoadQuestProgress(saveData.questProgressData);
-            QuestController.Instance.handinQuestIDs = saveData.handinQuestIDs;
+            JournalController.Instance.UpdateUI(); //Clue lines come from the flags
         }
         else
         {
@@ -161,12 +176,27 @@ public class SaveController : MonoBehaviour
         if (storyFlagsSet.Add(flag))
         {
             storyFlags.Add(flag);
+            FlagSet?.Invoke(flag);
         }
     }
 
     public bool HasFlag(string flag)
     {
         return storyFlagsSet.Contains(flag);
+    }
+
+    //Conditions written as "a,b": every listed flag is set (an empty list is true)
+    public bool HasAllFlags(string flags)
+    {
+        if (string.IsNullOrWhiteSpace(flags)) return true;
+        return flags.Split(',').All(f => string.IsNullOrWhiteSpace(f) || HasFlag(f.Trim()));
+    }
+
+    //"a,b": at least one listed flag is set (an empty list is false)
+    public bool HasAnyFlag(string flags)
+    {
+        if (string.IsNullOrWhiteSpace(flags)) return false;
+        return flags.Split(',').Any(f => !string.IsNullOrWhiteSpace(f) && HasFlag(f.Trim()));
     }
 
     //E.g. undo a choice that couldn't be completed (Vytynanka with a full inventory), or a development reset

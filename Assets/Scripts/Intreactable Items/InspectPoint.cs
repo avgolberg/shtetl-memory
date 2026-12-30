@@ -12,6 +12,7 @@ public class InspectPoint : MonoBehaviour, IInteractable
         public string title;
         [TextArea] public string text;
         [TextArea] public string imageText; //Optional: printed on the image (e.g. an invitation's wording)
+        public Rect imageTextArea; //Optional: where on the image, as fractions (x, y from the bottom left); empty: the popup's default area
         public string journalTopicId; //Optional
         public int journalStage;
         public string questObjectiveId; //Optional: Custom objective completed when the page is seen
@@ -44,7 +45,8 @@ public class InspectPoint : MonoBehaviour, IInteractable
             hasNext ? () => ShowPage(index + 1) : null,
             hasNext ? "Next" : null,
             hasNext ? () => ApplyRemaining(index + 1) : null,
-            pages[index].imageText
+            pages[index].imageText,
+            pages[index].imageTextArea
         );
     }
 
@@ -65,11 +67,6 @@ public class InspectPoint : MonoBehaviour, IInteractable
         if (!string.IsNullOrEmpty(page.questObjectiveId))
             QuestController.Instance.CompleteObjective(page.questObjectiveId);
 
-        Quest quest = page.startsQuest;
-        if (quest != null && !QuestController.Instance.IsQuestActive(quest.questID) &&
-            !QuestController.Instance.IsQuestHandedIn(quest.questID))
-        {
-            QuestController.Instance.AcceptQuest(quest);
-        }
+        QuestController.Instance.StartQuest(page.startsQuest);
     }
 }

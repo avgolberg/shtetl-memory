@@ -12,6 +12,7 @@ public class MiniGameItem : MonoBehaviour, IInteractable
     [SerializeField] private bool removeOnComplete; //Gone once solved (and after a reload), e.g. Halyna's key box
     [SerializeField] private string fixedSaveId; //Optional: keeps the save ID (name + position) when a placed item is moved
     [SerializeField] private Quest goneAfterQuest; //Optional, with removeOnComplete: also gone once this quest is done (the key box after FindKeys)
+    [SerializeField] private bool repeatable; //Can be played again once solved (the workshop table); the mini-game decides what a repeat gives
     private IMiniGame miniGame;
     private bool isCompleted;
 
@@ -48,7 +49,7 @@ public class MiniGameItem : MonoBehaviour, IInteractable
 
     public bool CanInteract()
     {
-        if (isCompleted)
+        if (isCompleted && !repeatable)
             return revealOnComplete != null && revealOnComplete.CanInteract();
 
         return true;
@@ -56,7 +57,7 @@ public class MiniGameItem : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        if (isCompleted)
+        if (isCompleted && !repeatable)
         {
             revealOnComplete?.Interact();
             return;

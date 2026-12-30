@@ -14,8 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JournalTopicData
   topicId: wedding_invitation
   stages:
-  - title: Lead: the synagogue
+  - title: 'Lead: the synagogue'
     lines:
     - "\u25CF An old invitation to a wedding."
     - "\u25CF The wedding was in the synagogue."
     - "\u25CF Is the synagogue still in the town?"
+  flagLines:
+  - flag: hoc_synagogue_revealed
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF The wedding was in today's House of Culture."
+  flagOnlyTitle: 

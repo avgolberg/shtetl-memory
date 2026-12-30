@@ -106,7 +106,9 @@ public class NPC : MonoBehaviour, IInteractable
         //Set dialogue line based on questState
         if (dialogueData.quest == null || !isQuestGivenByThisNpc)
         {
-            dialogueIndex = hasFinishedDialogueOnce && dialogueData.repeatDialogueIndex >= 0
+            bool talkedBefore = hasFinishedDialogueOnce ||
+                (!string.IsNullOrEmpty(dialogueData.repeatAfterFlag) && SaveController.Instance.HasFlag(dialogueData.repeatAfterFlag));
+            dialogueIndex = talkedBefore && dialogueData.repeatDialogueIndex >= 0
                 ? dialogueData.repeatDialogueIndex
                 : 0;
         }
@@ -207,6 +209,7 @@ public class NPC : MonoBehaviour, IInteractable
             return;
 
         HandleJournalUpdateForCurrentLine();
+        HandleLineEvents();
 
         if (HandleQuestHandInJump())
             return;
@@ -293,11 +296,9 @@ public class NPC : MonoBehaviour, IInteractable
 
         foreach (DialogueChoice dialogueChoice in dialogueData.choices)
         {
-            if (dialogueChoice.dialogueIndex == dialogueIndex)
-            {
-                DisplayChoices(dialogueChoice);
+            //A line whose options are all hidden by story flags simply goes on
+            if (dialogueChoice.dialogueIndex == dialogueIndex && DisplayChoices(dialogueChoice))
                 return;
-            }
         }
 
         if (dialogueIndex + 1 < dialogueData.dialogueLines.Length)
@@ -366,21 +367,70 @@ public class NPC : MonoBehaviour, IInteractable
         return false;
     }
 
-    void DisplayChoices(DialogueChoice choice)
+    //Shows the options whose story-flag conditions are met; false if none is
+    bool DisplayChoices(DialogueChoice choice)
     {
+        int shown = 0;
         for (int i = 0; i < choice.choices.Length; i++)
         {
+            if (!IsChoiceVisible(choice, i))
+                continue;
+
             int nextIndex = choice.nextDialogueIndexes[i];
-            bool givesQuest = choice.givesQuest[i];
+            bool givesQuest = choice.givesQuest != null && i < choice.givesQuest.Length && choice.givesQuest[i];
 
             dialogueUI.CreateChoiceButton(
                 choice.choices[i],
                 () => ChooseOption(nextIndex, givesQuest)
             );
+            shown++;
         }
+        if (shown == 0)
+            return false;
+
         dialogueUI.FitChoiceButtonsWidth();
-        dialogueUI.AdjustDialoguePanelPosition(choice.choices.Length);
+        dialogueUI.AdjustDialoguePanelPosition(shown);
         isChoosing = true;
+        return true;
+    }
+
+    static bool IsChoiceVisible(DialogueChoice choice, int i)
+    {
+        SaveController save = SaveController.Instance;
+        string requires = choice.requiresFlags != null && i < choice.requiresFlags.Length ? choice.requiresFlags[i] : null;
+        string hiddenBy = choice.hiddenByFlags != null && i < choice.hiddenByFlags.Length ? choice.hiddenByFlags[i] : null;
+        return save.HasAllFlags(requires) && !save.HasAnyFlag(hiddenBy);
+    }
+
+    void HandleLineEvents()
+    {
+        if (dialogueData.lineEvents == null) return;
+
+        foreach (DialogueLineEvent lineEvent in dialogueData.lineEvents)
+        {
+            if (lineEvent == null || lineEvent.lineIndex != dialogueIndex) continue;
+
+            //The journal stage first: its popup then also covers the clue lines the flags show in the same topic
+            if (!string.IsNullOrEmpty(lineEvent.journalTopicId))
+                JournalController.Instance.AdvanceTopicTo(lineEvent.journalTopicId, lineEvent.journalStage);
+
+            if (!string.IsNullOrWhiteSpace(lineEvent.setFlags))
+            {
+                foreach (string flag in lineEvent.setFlags.Split(','))
+                {
+                    if (!string.IsNullOrWhiteSpace(flag))
+                        SaveController.Instance.SetFlag(flag.Trim());
+                }
+            }
+
+            if (!string.IsNullOrEmpty(lineEvent.completeObjective))
+                QuestController.Instance.CompleteObjective(lineEvent.completeObjective);
+
+            if (!string.IsNullOrEmpty(lineEvent.reachLocation))
+                QuestController.Instance.NotifyLocationReached(lineEvent.reachLocation);
+
+            QuestController.Instance.StartQuest(lineEvent.startQuest);
+        }
     }
 
     void ChooseOption(int nextIndex, bool givesQuest)
@@ -447,6 +497,8 @@ public class NPC : MonoBehaviour, IInteractable
 
         SoundEffectManager.StopVoice();
         dialogueUI.SetDialogueText("");
+        //Closed while choosing: the old buttons would still show (and work) at the start of the next talk
+        dialogueUI.ClearChoices();
         dialogueUI.ShowDialogueUI(false);
 
         if (switchToIdleAfterFirstDialogue && !hasSwitchedAnimation && animationController != null)

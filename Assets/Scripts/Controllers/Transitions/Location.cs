@@ -40,5 +40,11 @@ public class Location : MonoBehaviour
             confiner.InvalidateLensCache();
         }
         confiner.InvalidateBoundingShapeCache();
+
+        //Cinemachine bakes a new confiner over several frames; finish it now, so the camera is inside the new
+        //bounds on the first frame after a transition (the short screen fade no longer hides the settling)
+        CinemachineVirtualCameraBase vcam = confiner.GetComponent<CinemachineVirtualCameraBase>();
+        if (vcam != null && !confiner.BakeBoundingShape(vcam, 0.5f))
+            Debug.LogWarning($"Camera bounds of {name} weren't fully baked at once; the camera may settle for a moment.");
     }
 }

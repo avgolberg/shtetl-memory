@@ -26,15 +26,30 @@ public class QuestController : MonoBehaviour
     {
         if (IsQuestActive(quest.questID)) return;
 
-        activeQuests.Add(new QuestProgress(quest));
-        if (ItemPickupUIController.Instance != null)
+        QuestProgress progress = new QuestProgress(quest);
+        activeQuests.Add(progress);
+
+        ApplyStoryFlags();
+        CheckInventoryForQuests();
+
+        //A lead that was already solved before it was given (e.g. the synagogue found before the invitation)
+        //shows only its result, not "New quest"
+        bool alreadySolved = quest.handInOnComplete && progress.IsCompleted;
+        if (!alreadySolved && ItemPickupUIController.Instance != null)
         {
             ItemPickupUIController.Instance.ShowItemPickup("New quest: \n" + quest.questName, questIcon);
         }
 
-        ApplyStoryFlags();
-        CheckInventoryForQuests();
+        HandInFinishedLeads(true);
         UpdateUI();
+    }
+
+    //Accepts a quest unless it is already active or done (story events, inspected finds, dialogue line events)
+    public void StartQuest(Quest quest)
+    {
+        if (quest == null || IsQuestActive(quest.questID) || IsQuestHandedIn(quest.questID)) return;
+
+        AcceptQuest(quest);
     }
 
     //Custom objectives are completed by story events (a solved mini-game, an inspected find).
@@ -45,8 +60,12 @@ public class QuestController : MonoBehaviour
 
         SaveController.Instance.SetFlag(objectiveId);
         ApplyStoryFlags();
+        HandInFinishedLeads(true);
         UpdateUI();
     }
+
+    //Reached locations are remembered as flags too ("reached:<id>"), for quests accepted later
+    public const string ReachedFlagPrefix = "reached:";
 
     private void ApplyStoryFlags()
     {
@@ -54,10 +73,33 @@ public class QuestController : MonoBehaviour
         {
             foreach (QuestObjective objective in quest.objectives)
             {
-                if (objective.type == ObjectiveType.Custom && SaveController.Instance.HasFlag(objective.objectiveID))
+                bool done = objective.type switch
+                {
+                    ObjectiveType.Custom => SaveController.Instance.HasFlag(objective.objectiveID),
+                    ObjectiveType.ReachLocation => SaveController.Instance.HasFlag(ReachedFlagPrefix + objective.objectiveID),
+                    _ => false
+                };
+                if (done)
                 {
                     objective.currentAmount = objective.requiredAmount;
                 }
+            }
+        }
+    }
+
+    //Quests marked handInOnComplete (leads with no NPC to report to) are handed in as soon as they are done
+    private void HandInFinishedLeads(bool notify)
+    {
+        foreach (QuestProgress progress in activeQuests.ToArray())
+        {
+            Quest quest = progress.quest;
+            if (quest == null || !quest.handInOnComplete || !progress.IsCompleted || IsQuestHandedIn(quest.questID)) continue;
+
+            RewardsController.Instance?.GiveQuestReward(quest, null);
+            HandInQuest(quest.questID);
+            if (notify && ItemPickupUIController.Instance != null)
+            {
+                ItemPickupUIController.Instance.ShowItemPickup("Quest completed: \n" + quest.questName, questIcon);
             }
         }
     }
@@ -180,6 +222,10 @@ public class QuestController : MonoBehaviour
 
     public void NotifyLocationReached(string locationId)
     {
+        if (string.IsNullOrEmpty(locationId)) return;
+
+        SaveController.Instance.SetFlag(ReachedFlagPrefix + locationId);
+
         for (int i = activeQuests.Count - 1; i >= 0; i--)
         {
             var quest = activeQuests[i];
@@ -188,6 +234,8 @@ public class QuestController : MonoBehaviour
 
             quest.TryCompleteReachLocation(locationId);
         }
+
+        HandInFinishedLeads(true);
     }
 
     public bool RemoveRequiredItemsFromInventory(string questID)
@@ -239,6 +287,7 @@ public class QuestController : MonoBehaviour
 
         ApplyStoryFlags();
         CheckInventoryForQuests();
+        HandInFinishedLeads(false);
         UpdateUI();
     }
 

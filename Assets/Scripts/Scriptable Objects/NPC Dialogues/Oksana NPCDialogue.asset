@@ -1,0 +1,353 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5af86c06a1cd5294e909c2ee75d2c673, type: 3}
+  m_Name: Oksana NPCDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: Oksana
+  npcPortrait: {fileID: 21300000, guid: 60d952ca510efd44691bd99954bed868, type: 3}
+  dialogueLines:
+  - Hello! Sorry, one moment... The phone never stops.
+  - There. Welcome to the House of Culture. I'm Oksana.
+  - Today we have a paper cutting workshop.
+  - Vytynanka. It's an old Ukrainian folk art.
+  - The table is in the middle of the hall.
+  - Paper and scissors are ready. Would you like to try?
+  - It's easier than it looks. And you keep what you make.
+  - How can I help you?
+  - A wedding invitation? Let me see.
+  - '"Ladanivka Synagogue, 1937." Well, well.'
+  - Yes. Long ago, this building was the synagogue.
+  - So that wedding was right here, in this hall.
+  - People say it was the biggest synagogue in town.
+  - The arch? You have sharp eyes.
+  - Most people only look at the stage.
+  - Long ago, this building was a synagogue.
+  - Old people say the holy cabinet stood up there.
+  - The Torah ark. The holy scrolls were kept in it.
+  - People say it was the biggest synagogue in town.
+  - Old people say the holy cabinet stood up there.
+  - The Torah ark. The holy scrolls were kept in it.
+  - The balcony? We keep old chairs up there.
+  - And boxes of old posters.
+  - Why is it so big? Nobody remembers.
+  - The House of Culture. Concerts, the choir, a dance club.
+  - The building is very old. Much older than me.
+  - Look around if you like. It's an unusual hall.
+  - Fold the paper, cut along the lines, then unfold it.
+  - The table is in the middle of the hall.
+  - In a synagogue, men and women sat apart.
+  - Old people say the women sat up there.
+  - Ask Semen. He came to town not long ago.
+  - He spends a lot of time at the Jewish cemetery.
+  - He knows much more about it than I do.
+  - Here is his phone number. Tell him I sent you.
+  - You know Semen? Good. Ask him about this place.
+  - He knows much more about it than I do.
+  - Here is his number, just in case.
+  - Let me see... Oh, that is lovely work!
+  - Show it to the professor at the art college.
+  - He loves old folk art. He will like it.
+  - Come back any time. The choir sings on Tuesdays.
+  autoProgressLines: 010101010101010101010101010101010101010101010101010101010101010101010101010101010101
+  endDialogueLines: 000000000000000000000000000000000000000001000001000001000100010000000100000100000101
+  questHandInIndex: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  journalUpdates:
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  - trigger: 0
+    topicId: 
+    stageIndex: 0
+  autoProgressDelay: 2.5
+  typingSpeed: 0.045
+  voiceSounds:
+  - {fileID: 8300000, guid: 107bcd6a36e288644893e2bd78e0d553, type: 3}
+  - {fileID: 8300000, guid: 9577fc1aa39f43e4b8935c8663e9a62f, type: 3}
+  - {fileID: 8300000, guid: 015808df0c57a7540bf604389b0697eb, type: 3}
+  - {fileID: 8300000, guid: 802741afe8d9ff34db8f19ad8a208bd7, type: 3}
+  - {fileID: 8300000, guid: deeb8bd54d5ef7d429721250303bdbea, type: 3}
+  voiceVolume: 0.3
+  voicePitch: 1.1
+  choices:
+  - dialogueIndex: 7
+    choices:
+    - I found an old wedding invitation.
+    - What was behind the plastered arch?
+    - What is up on the balcony?
+    - What is this place?
+    - How does the workshop work?
+    - What was the balcony for back then?
+    - What was behind the plastered arch?
+    - Who could tell me more about it?
+    - I met Semen. Would he know more?
+    - Look, I made a vytynanka!
+    - Goodbye.
+    nextDialogueIndexes: 080000000d00000015000000180000001b0000001d000000130000001f000000230000002600000029000000
+    givesQuest: 0000000000000000000000
+    requiresFlags:
+    - house_finds_seen
+    - hoc_clue_arch
+    - 
+    - 
+    - 
+    - hoc_synagogue_revealed
+    - hoc_synagogue_revealed,hoc_clue_arch
+    - hoc_synagogue_revealed
+    - hoc_synagogue_revealed,met_semen
+    - vytynanka_made
+    - 
+    hiddenByFlags:
+    - hoc_synagogue_revealed
+    - hoc_synagogue_revealed
+    - hoc_synagogue_revealed,hoc_clue_balcony
+    - hoc_synagogue_revealed,house_finds_seen,oksana_place_asked
+    - vytynanka_made,oksana_workshop_asked
+    - hoc_gallery_answered
+    - hoc_arch_answered
+    - oksana_gave_semen_number,met_semen
+    - oksana_gave_semen_number
+    - oksana_saw_vytynanka
+    - 
+  - dialogueIndex: 12
+    choices:
+    - Who could tell me more about it?
+    - I met Semen. Would he know more?
+    nextDialogueIndexes: 1f00000023000000
+    givesQuest: 0000
+    requiresFlags:
+    - 
+    - met_semen
+    hiddenByFlags:
+    - met_semen
+    - 
+  - dialogueIndex: 18
+    choices:
+    - Who could tell me more about it?
+    - I met Semen. Would he know more?
+    nextDialogueIndexes: 1f00000023000000
+    givesQuest: 0000
+    requiresFlags:
+    - 
+    - met_semen
+    hiddenByFlags:
+    - met_semen
+    - 
+  quest: {fileID: 0}
+  questInProgressIndex: 0
+  questCompletedIndex: 0
+  repeatDialogueIndex: 7
+  repeatAfterFlag: oksana_met
+  lineEvents:
+  - lineIndex: 1
+    setFlags: oksana_met
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 10
+    setFlags: hoc_synagogue_revealed
+    completeObjective: 
+    reachLocation: synagogue
+    startQuest: {fileID: 0}
+    journalTopicId: house_of_culture
+    journalStage: 0
+  - lineIndex: 15
+    setFlags: hoc_synagogue_revealed
+    completeObjective: 
+    reachLocation: synagogue
+    startQuest: {fileID: 0}
+    journalTopicId: house_of_culture
+    journalStage: 0
+  - lineIndex: 16
+    setFlags: hoc_arch_answered
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 19
+    setFlags: hoc_arch_answered
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 23
+    setFlags: hoc_clue_balcony
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 26
+    setFlags: oksana_place_asked
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 28
+    setFlags: oksana_workshop_asked
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 30
+    setFlags: hoc_clue_balcony,hoc_gallery_answered
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 34
+    setFlags: oksana_gave_semen_number
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 11400000, guid: b3a7b884a6b6488468a5baf055f2f855, type: 2}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 37
+    setFlags: oksana_gave_semen_number
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 11400000, guid: b3a7b884a6b6488468a5baf055f2f855, type: 2}
+    journalTopicId: 
+    journalStage: 0
+  - lineIndex: 40
+    setFlags: oksana_saw_vytynanka
+    completeObjective: 
+    reachLocation: 
+    startQuest: {fileID: 0}
+    journalTopicId: 
+    journalStage: 0

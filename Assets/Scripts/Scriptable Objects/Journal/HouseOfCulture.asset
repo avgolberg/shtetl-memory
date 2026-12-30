@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c89ce92c460386d438f3bbb15da08d04, type: 3}
+  m_Name: HouseOfCulture
+  m_EditorClassIdentifier: Assembly-CSharp::JournalTopicData
+  topicId: house_of_culture
+  stages:
+  - title: A former synagogue
+    lines:
+    - "\u25CF Long ago, the House of Culture was a synagogue."
+    - "\u25CF People say it was the biggest one in town."
+  flagLines:
+  - flag: hoc_clue_windows
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF The hall has very tall arched windows."
+  - flag: hoc_clue_windows
+    requiresFlags: hoc_synagogue_revealed
+    hiddenByFlags: 
+    line: "\u25CF Such tall windows are typical of old synagogues."
+  - flag: hoc_clue_balcony
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF A deep balcony runs above the entrance."
+  - flag: hoc_clue_balcony
+    requiresFlags: 
+    hiddenByFlags: hoc_gallery_answered
+    line: "\u25CF Now it is a store room. Why is it so big?"
+  - flag: hoc_gallery_answered
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF Old people say women sat there: the women's gallery."
+  - flag: hoc_clue_arch
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF Above the stage, an arch is filled in with plaster."
+  - flag: hoc_clue_arch
+    requiresFlags: 
+    hiddenByFlags: hoc_synagogue_revealed
+    line: "\u25CF What was there before?"
+  - flag: hoc_clue_arch
+    requiresFlags: hoc_synagogue_revealed
+    hiddenByFlags: 
+    line: "\u25CF Old people say the Torah ark stood there."
+  - flag: hoc_clue_book
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF In the visitors' book: \"I thought I would remember more. Strange
+      how a place can change so much and still feel familiar. \u2014 S.\""
+  - flag: hoc_clue_book
+    requiresFlags: 
+    hiddenByFlags: 
+    line: "\u25CF Who is S.? The entry has no date."
+  flagOnlyTitle: The House of Culture

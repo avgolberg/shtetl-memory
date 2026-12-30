@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JournalTopicData
   topicId: school_photo
   stages:
-  - title: Lead: the school
+  - title: 'Lead: the school'
     lines:
     - "\u25CF An old class photo of girls and boys with their teacher."
     - "\u25CF Maybe great-grandma studied at this school."
