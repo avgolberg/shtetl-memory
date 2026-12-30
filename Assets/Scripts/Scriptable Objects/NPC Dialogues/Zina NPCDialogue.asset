@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Zina NPCDialogue
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
   npcName: Zina
-  npcPortrait: {fileID: -6453123000878647890, guid: a669c63a056019c4a82bfbf52473011b, type: 3}
+  npcPortrait: {fileID: 21300000, guid: a669c63a056019c4a82bfbf52473011b, type: 3}
   dialogueLines:
   - Everything here is old. Me too! Ha!
   - I'm Zina. Look around. Old things like to talk.

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Professor NPCDialogue
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
   npcName: Levko
-  npcPortrait: {fileID: -7376690901357878632, guid: a54d7bc3bce7dcb4fb3b48f58b875404, type: 3}
+  npcPortrait: {fileID: 21300000, guid: a54d7bc3bce7dcb4fb3b48f58b875404, type: 3}
   dialogueLines:
   - Careful! Wet paint. No, wait. That one is dry.
   - I'm Professor Levko. I teach drawing. And paper!

@@ -599,6 +599,7 @@ public static class FullGameSetup
         root.AddComponent<PaperTheatre>();
         root.AddComponent<MainMenu>();
         root.AddComponent<Hud>();
+        root.AddComponent<Atmosphere>();
         root.AddComponent<EvidenceBoard>();
         root.AddComponent<DocumentSearch>();
         root.AddComponent<TownMap>();

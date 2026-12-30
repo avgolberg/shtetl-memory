@@ -147,9 +147,10 @@ public class MainMenu : MonoBehaviour
         "In memory of the Jewish communities of Ukraine's small towns,\nand of the neighbours who hid them.\n\n" +
         "<size=30>Ladanivka and its people are invented.\nWhat happened to them is not.</size>\n\n\n" +
         "<color=#ffde82>Idea, story and direction</color>\nAlyona Berezorutska\n\n" +
-        "<color=#ffde82>Programming, added art, sound and music</color>\nmade with Claude (Anthropic)\n\n" +
+        "<color=#ffde82>Programming, sound and music</color>\nmade with Claude (Anthropic)\n\n" +
+        "<color=#ffde82>Painted places and objects</color>\nmade with an AI image generator,\nprepared for this game with Claude\n\n" +
         "<color=#ffde82>Characters</color>\nEasyChara, Casual Collection\n\n" +
-        "<color=#ffde82>Village and nature art, interface</color>\nKenney (kenney.nl), CC0\n\n" +
+        "<color=#ffde82>Sky and interface</color>\nKenney (kenney.nl), CC0\n\n" +
         "<color=#ffde82>More music and sounds</color>\n\"First Light Particles\"\n\"Peaceful Theme\"\n\n" +
         "<color=#ffde82>Font</color>\nVeteran Typewriter\n\n" +
         "<color=#ffde82>Made with</color>\nUnity\n\n\n" +

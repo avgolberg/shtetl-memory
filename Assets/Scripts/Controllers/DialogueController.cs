@@ -154,7 +154,7 @@ public class DialogueController : MonoBehaviour
             3 => 115f,
             _ => 115f + 45f * (choiceCount - 3) //Each further 40 px button (+5 spacing) grows the list downwards
         };
-        StartCoroutine(MovePanel(y + Lift));
+        StartCoroutine(MovePanel(Lift == 0f && choiceCount >= 5 ? 820f : y + Lift)); //A long list outdoors starts in the sky, above the two people
     }
     
     IEnumerator MovePanel(float targetY)

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: JoshNPCDialogue
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
   npcName: Pavlo
-  npcPortrait: {fileID: 5526945996380247727, guid: ebb9b15f1df57b74b895286191263d30, type: 3}
+  npcPortrait: {fileID: 21300000, guid: ebb9b15f1df57b74b895286191263d30, type: 3}
   dialogueLines:
   - "Ah\u2026 dropped my wallet in there."
   - "Can\u2019t bend down properly anymore\u2026"

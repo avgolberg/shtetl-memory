@@ -79,7 +79,7 @@ if __name__ == "__main__":
     save(big(grade(west, .9), 2048), H + "C2_hall_west.png"); save(big(grade(east, .9), 2048), H + "C3_hall_east.png")
     for n in ("antiques", "fish", "fruit"): save(crop(cut("stall_" + n)).resize((1100, round(1100 * crop(cut("stall_" + n)).height / crop(cut("stall_" + n)).width)), Image.LANCZOS), W + f"stall_{n}.png")
     CREAM = (243, 230, 203)
-    save(sign(big(crop(cut("f_hoc2")), 2040), (.40, .445, .607, .54), "Будинок культури", CREAM, 60), H + "C1_facade.png")
+    save(sign(big(crop(cut("f_hoc2")), 2040), (.385, .445, .62, .54), "Будинок культури", CREAM, 76), H + "C1_facade.png")
     save(sign(big(crop(cut("f_college")), 1900), (.412, .575, .588, .635), "Коледж мистецтв", (74, 48, 38), 46), W + "college_facade.png")
     save(sign(big(crop(cut("f_library")), 1700), (.395, .385, .605, .465), "Бібліотека", CREAM, 64), W + "library_facade.png")
     v = pieces("sheet_village"); print(len(v), "village pieces")
@@ -152,3 +152,42 @@ if __name__ == "__main__":
     ground(G1, "ground_cemetery", (122, 112, 86), (104, 116, 76), 90, seed=5);  ground(G1, "back_cemetery", (118, 127, 90), (108, 120, 80), 0, seed=6)
     ground(G1, "ground_square", (182, 164, 142), None, 0, True, seed=7);        ground(G1, "back_square", (188, 170, 142), (150, 152, 108), 60, seed=8)
     ground(G2, "hill", (160, 170, 132), (150, 162, 120), 0, seed=9)
+    # ---- flowers to pick (one plant, three colours), a leaf and the soft edge shade
+    import colorsys
+    f = pieces("plants", 3)[3]; a = np.asarray(f).astype(float) / 255; rgb = a[..., :3]
+    red = (rgb[..., 0] > .42) & (rgb[..., 0] > rgb[..., 1] * 1.9) & (rgb[..., 0] > rgb[..., 2] * 1.5)
+    soft = ndimage.gaussian_filter(red.astype(float), .8)[..., None]; v = rgb.max(-1, keepdims=True)
+    for n, c in (("red", None), ("blue", (.33, .52, 1.)), ("purple", (.72, .42, .95))):
+        out = rgb if c is None else rgb * (1 - soft) + np.clip(v * np.array(c) + .06, 0, 1) * soft
+        save(Image.fromarray((np.dstack([np.clip(out, 0, 1), a[..., 3]]) * 255).astype("uint8"), "RGBA"), W + f"flower_{n}.png")
+    im = Image.new("RGBA", (512, 512)); d = ImageDraw.Draw(im); pts = []
+    for s_ in (1, -1):
+        r_ = [(256 + s_ * 120 * np.sin(np.pi * t) ** .8 * (1 - .35 * t), 60 + 340 * t) for t in np.linspace(0, 1, 40)]; pts += r_ if s_ == 1 else r_[::-1]
+    d.polygon(pts, fill=(235, 235, 235, 255)); d.polygon([p for p in pts[:40]] + [(256, 400), (256, 60)], fill=(255, 255, 255, 255)); d.line([(256, 70), (256, 470)], fill=(190, 190, 190, 255), width=9)
+    save(im.resize((64, 64), Image.LANCZOS), "Assets/Resources/Story/UI/leaf.png")
+    yy, xx = np.mgrid[-1:1:288j, -1:1:512j]; v = np.clip((np.hypot(xx * .92, yy * .98) - .62) / .75, 0, 1) ** 1.6
+    save(Image.fromarray(np.dstack([np.full(v.shape + (3,), 255), v * 255]).astype("uint8"), "RGBA"), "Assets/Resources/Story/UI/vignette.png")
+    # ---- hidden objects, the pictures on the Family Story board
+    M = W + "Clutter/"
+    names = "book letter wallet tin wool scissors spoon pen handkerchief watch postcards thread magnifier mirror scarf bell".split()
+    q = pieces("clutter", 4); print(len(q), "clutter")
+    for n, x in zip(names, q):
+        if n == "magnifier":                                   # glass, not the pink behind it
+            a = np.asarray(x).astype(float); pink = np.clip((np.minimum(a[..., 0], a[..., 2]) - a[..., 1]) / 90, 0, 1)[..., None]
+            a[..., :3] = a[..., :3] * (1 - pink) + np.array([206, 218, 214]) * pink; a[..., 3:] *= 1 - .45 * pink; x = Image.fromarray(a.astype("uint8"), "RGBA")
+        save(x, M + n + ".png")
+    save(src("boxbg").convert("RGB").resize((1600, 1000), Image.LANCZOS), M + "box_inside.png")
+    crown = src("trees").convert("RGBA"); lin = pieces("trees")[0]; c = lin.crop((95, 60, 305, 191)).convert("RGBA"); bgc = Image.new("RGBA", c.size, (70, 84, 48, 255)); bgc.alpha_composite(c)
+    save(grade(bgc.convert("RGB").resize((1600, 1000), Image.BICUBIC).filter(ImageFilter.GaussianBlur(9)), .9, .72), M + "tree_inside.png")
+    V = "Assets/Resources/Story/Evidence/"; cards = src("cards").convert("RGB"); cw, ch = cards.width / 3, cards.height / 2
+    def card(i): x, y = i % 3 * cw + 12, i // 3 * ch + 12; k = cards.crop((round(x), round(y), round(x + cw - 24), round(y + ch - 24))); return fit(k)
+    def fit(k): h = round(k.width * .75); t = (k.height - h) // 2; return k.crop((0, t, k.width, t + h)).resize((640, 480), Image.LANCZOS)
+    for i, n in enumerate(("habits", "passport", "envelope", "semen_words", "petro", "notebook")): save(card(i), V + n + ".png")
+    linen = src("boxbg").convert("RGB").crop((190, 190, 1340, 860)).resize((840, 490)).crop((100, 5, 740, 485))
+    G = "Assets/Sprites/Items/GenericItems/PNG/Colored/"
+    for n, f, h in (("prayerbook", "siddur", 400), ("candlesticks", "candles", 400)):
+        o = crop(Image.open(G + f + ".png").convert("RGBA")); o = o.resize((round(o.width * h / o.height), h), Image.LANCZOS); k = linen.convert("RGBA")
+        sh = Image.new("RGBA", k.size); sh.paste((50, 30, 15, 120), ((640 - o.width) // 2 + 10, 52), o.getchannel("A")); k.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9))); k.alpha_composite(o, ((640 - o.width) // 2, 40)); save(k.convert("RGB"), V + n + ".png")
+    k = Image.new("RGBA", (640, 480), (190, 208, 214, 255)); g = pieces("backdrops")[1]; g = g.resize((round(g.width * .95), round(g.height * .95))); k.alpha_composite(g.crop((300, 0, 940, g.height)), (0, 130))
+    ImageDraw.Draw(k).rectangle([0, 385, 640, 480], fill=(134, 148, 100, 255)); o = pieces("houses")[2].transpose(Image.FLIP_LEFT_RIGHT); o = o.resize((520, round(o.height * 520 / o.width)), Image.LANCZOS); k.alpha_composite(o, (60, 430 - o.height)); save(k.convert("RGB"), V + "halyna.png")
+    save(src("letter_bg").convert("RGB").crop((200, 0, 1352, 864)).resize((640, 480), Image.LANCZOS), V + "letter.png")

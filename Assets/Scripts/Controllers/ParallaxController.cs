@@ -41,11 +41,11 @@ public class ParallaxController : MonoBehaviour
         float movement = cameraTransform.position.x * (1 - parallaxEffect);
 
         //if background reached the end of its length adjust its position for infinite scrolling
-        if (movement > startPosition + length)
+        if (movement > startPosition + length / 2f) //Half a piece: very wide screens never see the end of the row
         {
             startPosition += length;
         }
-        else if (movement < startPosition - length)
+        else if (movement < startPosition - length / 2f)
         {
             startPosition -= length;
         }

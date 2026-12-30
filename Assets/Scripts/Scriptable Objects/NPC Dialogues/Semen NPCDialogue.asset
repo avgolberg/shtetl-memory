@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Semen NPCDialogue
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
   npcName: Semen
-  npcPortrait: {fileID: -4375056209898542047, guid: 9184323f88eedd84081b3631e2fd3051, type: 3}
+  npcPortrait: {fileID: 21300000, guid: 9184323f88eedd84081b3631e2fd3051, type: 3}
   dialogueLines:
   - Shh. I'm just saying good morning to them.
   - Good morning, stones. Good morning, young one.

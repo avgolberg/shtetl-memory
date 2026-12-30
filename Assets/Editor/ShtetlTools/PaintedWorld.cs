@@ -14,7 +14,7 @@ public static class PaintedWorld
     const string Pack = "Assets/Sprites/Background/";
     static System.Func<float, float, float> ground;
     static System.Random random;
-    static int count;
+    static int count, pine;
 
     static readonly Dictionary<string, string> Themes = new() { ["1"] = "forest", ["2"] = "village", ["3"] = "cemetery", ["5"] = "square", ["7"] = "square" };
     static readonly Color Warm = new(1f, .94f, .86f), Pale = new(.86f, .9f, .87f), Far = new(.86f, .92f, .9f);
@@ -34,6 +34,9 @@ public static class PaintedWorld
                 Repaint(place.LocationID, theme, old, tint);
             Dress(place, tint);
         }
+        Flowers();
+        Popups();
+        Boxes();
         return $"  painted world: {count} pictures\n";
     }
 
@@ -60,7 +63,8 @@ public static class PaintedWorld
 
         if (sprite == "groundLayer1_0")
         {
-            if (old.name.Contains("Mikvah") || old.name.Contains("Slope") || old.name == "temp (2)" && b.size.x < 60) return; //Water and its bank
+            if (old.name.Contains("Mikvah") || old.name == "temp (2)" && b.size.x < 60) return; //The water
+            if (old.name.Contains("Slope")) { old.color = new Color(.505f, .385f, .255f); return; } //Its bank: the tone of the painted path
             bool front = b.min.y < FrontBottom(old, b) + .5f;
             Cover(old, (front ? "ground_" : "back_") + theme, tint);
             return;
@@ -83,7 +87,7 @@ public static class PaintedWorld
 
         string picture = sprite switch
         {
-            "treePine_0" => far || random.NextDouble() < .6 ? "spruce" : random.NextDouble() < .5 ? "birch" : "oak",
+            "treePine_0" => far ? "spruce" : id != "1" ? "poplar" : new[] { "spruce", "birch", "spruce", "linden", "spruce", "oak", "birch" }[pine++ % 7],
             "treeSmall_greenAlt2_0" or "treeSmall_green1_0" => "spruce",
             "treeDead_0" or "foliagePack_024_0" or "foliagePack_034_0" or "foliagePack_035_0" or "foliagePack_036_0" => "bare",
             "foliagePack_007_0" or "foliagePack_012_0" => "poplar",
@@ -96,7 +100,11 @@ public static class PaintedWorld
             "fence_0" => "../stone_wall",
             _ => null,
         };
-        if (picture == null) return;
+        if (picture == null)
+        {
+            if (sprite.StartsWith("foliagePack")) picture = b.size.x > b.size.y * 1.3f ? "bush" : b.size.y > 6 ? "bare" : "grass";
+            else { Debug.Log($"Not repainted: {sprite} in {old.transform.parent.name}/{old.name}"); return; }
+        }
         bool plant = picture is "grass" or "stones" or "bush" or "../stone_wall";
         float h = b.size.y * (picture switch { "spruce" => far ? 1.25f : 1.2f, "oak" or "birch" => 1.05f, "bare" => 1.05f, "../stone_wall" => .72f, "bush" => 1.1f, _ => 1f });
         SpriteRenderer art = Put(old.transform, picture, x, y - (plant ? 0 : .25f), h, far ? Far : tint, old.sortingLayerName, old.sortingOrder);
@@ -187,7 +195,7 @@ public static class PaintedWorld
             void House(string picture, float x, float height, bool flip = false)
             {
                 SpriteRenderer art = At("house_" + picture, x, height, 1, 0, flip);
-                float half = art.bounds.extents.x * .8f, low = Mathf.Min(ground(x - half, fromY), Mathf.Min(ground(x, fromY), ground(x + half, fromY)));
+                float half = art.bounds.extents.x * .8f, low = (Mathf.Min(ground(x - half, fromY), Mathf.Min(ground(x, fromY), ground(x + half, fromY))) + ground(x, fromY)) / 2f;
                 art.transform.position += new Vector3(0, low + .1f - art.bounds.min.y, 0);
                 art.sortingOrder = 2;
             }
@@ -225,7 +233,7 @@ public static class PaintedWorld
         (string[] low, float step) = place.LocationID switch
         {
             "1" => (new[] { "grass", "fern", "grass", "clover", "stones", "fern", "grass", "stump", "blackberry", "cornflowers" }, 4.6f),
-            "2" => (new[] { "grass", "clover", "cornflowers", "grass", "poppies", "burdock", "grass", "stones" }, 6.4f),
+            "2" => (new[] { "grass", "clover", "fern", "grass", "burdock", "grass", "stones" }, 6.4f),
             "3" => (new[] { "grass", "dry_grass", "grass", "clover", "fern", "leaves", "grass", "stones" }, 6.2f),
             _ => (new[] { "grass", "clover" }, 15f),
         };
@@ -237,12 +245,124 @@ public static class PaintedWorld
             At(plant, x, (plant is "fern" or "burdock" or "stump" or "blackberry" ? 1.9f : 1.35f) * (.8f + (float)random.NextDouble() * .45f), 4, .12f, random.Next(2) == 0);
         }
         if (place.LocationID is "5" or "7") return;
-        string[] near = place.LocationID == "3" ? new[] { "fern", "dry_grass", "grass", "burdock" } : new[] { "fern", "grass", "burdock", "cornflowers", "blackberry" };
+        string[] near = place.LocationID == "3" ? new[] { "fern", "dry_grass", "grass", "burdock" } : new[] { "fern", "grass", "burdock", "grass", "blackberry" };
         for (float x = left; x < right; x += 11f + (float)random.NextDouble() * 12f)
         {
             SpriteRenderer art = At(near[random.Next(near.Length)], x, 4.2f + (float)random.NextDouble() * 1.6f, 9, 9.6f, random.Next(2) == 0);
             art.color = tint * new Color(.62f, .66f, .6f, 1f); //In the shade, close to the eye
         }
+    }
+
+    // ---------- Things to pick up, close-ups ----------
+
+    static void Flowers()
+    {
+        foreach ((string file, string color) in new[] { ("Flower Variant", "red"), ("Flower Variant 1", "blue"), ("Flower Variant 2", "purple") })
+        {
+            string path = $"Assets/Prefabs/Items/{file}.prefab", picture = $"{World}flower_{color}.png";
+            GameObject prefab = PrefabUtility.LoadPrefabContents(path);
+            foreach (SpriteRenderer r in prefab.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                if (AssetDatabase.GetAssetPath(r.sprite) == picture) continue;
+                var importer = (TextureImporter)AssetImporter.GetAtPath(picture);
+                importer.spritePixelsPerUnit = AssetDatabase.LoadAssetAtPath<Texture2D>(picture).height / (r.sprite.bounds.size.y * 1.15f); //As tall as the old flower
+                importer.SaveAndReimport();
+                r.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(picture);
+            }
+            foreach (UnityEngine.UI.Image i in prefab.GetComponentsInChildren<UnityEngine.UI.Image>(true)) { i.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(picture); i.preserveAspect = true; }
+            PrefabUtility.SaveAsPrefabAsset(prefab, path);
+            PrefabUtility.UnloadPrefabContents(prefab);
+        }
+    }
+
+    static void Popups()
+    {
+        const string drawer = "Assets/Sprites/Interiors/Halyna House/drawer_open_top.png";
+        var importer = (TextureImporter)AssetImporter.GetAtPath(drawer);
+        if (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Single)
+        {
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.mipmapEnabled = false;
+            importer.SaveAndReimport();
+        }
+        foreach (InspectPoint point in Object.FindObjectsByType<InspectPoint>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            var so = new SerializedObject(point);
+            SerializedProperty pages = so.FindProperty("pages");
+            for (int i = 0; i < pages.arraySize; i++)
+            {
+                SerializedProperty page = pages.GetArrayElementAtIndex(i);
+                string title = page.FindPropertyRelative("title").stringValue;
+                if (title == "Old drawer") page.FindPropertyRelative("image").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>(drawer);
+                if (title.StartsWith("Visitors")) page.FindPropertyRelative("imageTextArea").rectValue = new Rect(.55f, .34f, .27f, .47f); //The right page of the painted book
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+    }
+
+    //The search boxes: a linen-lined chest with old household things, and the inside of the tree
+    static void Boxes()
+    {
+        Sprite Get(string n) => AssetDatabase.LoadAssetAtPath<Sprite>($"{World}Clutter/{n}.png");
+        (string name, float size)[] things =
+        {
+            ("book", 120), ("letter", 105), ("wallet", 90), ("tin", 85), ("wool", 80), ("scissors", 100), ("spoon", 110), ("pen", 95),
+            ("handkerchief", 95), ("watch", 90), ("postcards", 115), ("thread", 65), ("magnifier", 105), ("mirror", 100), ("scarf", 125), ("bell", 80),
+        };
+        int next = 0;
+        foreach (var image in Object.FindObjectsByType<UnityEngine.UI.Image>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                     .Where(i => i.transform.root.name == "UI" && i.GetComponentInParent<Canvas>(true)?.transform.parent?.name.StartsWith("HiddenObjectGame") == true)
+                     .OrderBy(i => i.transform.GetSiblingIndex()))
+        {
+            string game = image.GetComponentInParent<Canvas>(true).transform.parent.name;
+            if (image.name == "Background")
+            {
+                image.sprite = Get(game.EndsWith("(1)") ? "tree_inside" : "box_inside");
+                image.type = UnityEngine.UI.Image.Type.Simple;
+                EditorUtility.SetDirty(image);
+            }
+            else if (game == "HiddenObjectGame" && image.name.StartsWith("Item"))
+            {
+                (string thing, float size) = things[next++ % things.Length];
+                image.sprite = Get(thing);
+                image.preserveAspect = true;
+                image.rectTransform.sizeDelta = Vector2.one * size;
+                EditorUtility.SetDirty(image);
+            }
+        }
+        foreach (RectTransform area in Object.FindObjectsByType<RectTransform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (area.name == "ItemsArea" && area.parent.parent.name == "HiddenObjectGame" && area.localScale.x > .95f) //Everything lies on the linen, not on the frame
+            {
+                area.localScale = Vector3.one * .9f;
+                area.anchoredPosition += new Vector2(0, -70);
+                EditorUtility.SetDirty(area);
+            }
+        if (next == 0) throw new System.Exception("The search box has no things to repaint");
+
+        //Talk: darker letters on a warmer, less transparent panel
+        foreach (DialogueController talk in Object.FindObjectsByType<DialogueController>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            talk.dialogueText.color = UIKit.Ink;
+            talk.nameText.color = new Color32(140, 62, 44, 255);
+            EditorUtility.SetDirty(talk.dialogueText);
+            EditorUtility.SetDirty(talk.nameText);
+            var panel = talk.dialogueText.transform.parent.GetComponentInParent<UnityEngine.UI.Image>(true);
+            if (panel != null) { panel.color = new Color(1f, .97f, .9f, .9f); EditorUtility.SetDirty(panel); }
+        }
+        //The papercut game in the game's own letters
+        var font = AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>("Assets/Fonts/veteran typewriter SDF.asset");
+        foreach (var game in Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(m => m != null && m.GetType().Name.StartsWith("Vytynanka")))
+            foreach (var text in game.GetComponentsInChildren<TMPro.TMP_Text>(true))
+            {
+                if (text.font == font) continue;
+                float size = text.fontSize;
+                text.font = font;
+                text.enableAutoSizing = true;
+                text.fontSizeMax = size;
+                text.fontSizeMin = size * .55f;
+                EditorUtility.SetDirty(text);
+            }
     }
 
     // ---------- Import ----------

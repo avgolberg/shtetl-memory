@@ -26,6 +26,8 @@ public class PlayerMovement : MonoBehaviour
 
     float stepTimer;
    
+    public Vector2 Velocity => rb != null ? rb.linearVelocity : Vector2.zero;
+
     void Awake()
     {
         Current = this;
@@ -97,6 +99,40 @@ public class PlayerMovement : MonoBehaviour
             stepTimer = 0f;
             PlayFootstep();
         }
+    }
+
+    //A talk begins: a step back to a natural distance, face to face (time runs, but walking is off)
+    public void StandBeside(Transform other)
+    {
+        const float Distance = 2.9f;
+        float side = transform.position.x < other.position.x ? -1 : 1;
+        if (!Free(side)) side = -side;
+        StartCoroutine(Step(other.position.x + side * Distance, -side));
+
+        bool Free(float s)
+        {
+            float to = other.position.x + s * Distance - transform.position.x;
+            foreach (RaycastHit2D hit in Physics2D.RaycastAll((Vector2)transform.position + Vector2.up * .5f, new Vector2(Mathf.Sign(to), 0), Mathf.Abs(to) + .8f))
+                if (!hit.collider.isTrigger && hit.collider.attachedRigidbody == null) return false;
+            return true;
+        }
+    }
+
+    System.Collections.IEnumerator Step(float x, float facing)
+    {
+        if (Mathf.Abs(x - transform.position.x) > .3f && Mathf.Abs(x - transform.position.x) < 7f)
+        {
+            float from = transform.position.x, time = Mathf.Clamp(Mathf.Abs(x - from) / 9f, .12f, .6f);
+            transform.localScale = new Vector2(Mathf.Sign(x - from) * Mathf.Abs(baseScale.x), baseScale.y);
+            for (float t = 0; t < time; t += Time.unscaledDeltaTime)
+            {
+                rb.position = new Vector2(Mathf.Lerp(from, x, Mathf.SmoothStep(0, 1, t / time)), rb.position.y);
+                animator.SetFloat("speed", .6f);
+                yield return null;
+            }
+        }
+        animator.SetFloat("speed", 0f);
+        transform.localScale = new Vector2(facing * Mathf.Abs(baseScale.x), baseScale.y);
     }
 
     void FlipSprite()

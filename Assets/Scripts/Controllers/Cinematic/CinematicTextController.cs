@@ -321,8 +321,38 @@ public class CinematicTextController : MonoBehaviour
         isFastForwarding = false;
     }
 
+    private RectTransform sheet;
+
+    //The letter lies on the stone: dark ink on the old paper
+    private void ShowSheet(bool letterMode)
+    {
+        if (sheet == null && letterMode && letterText != null && textCanvasGroup != null)
+        {
+            Transform root = textCanvasGroup.transform;
+            sheet = UIKit.Rect(root, "Letter Sheet", UIKit.Center, Vector2.zero, new Vector2(1920, 1080));
+            sheet.SetAsFirstSibling();
+            var fit = sheet.gameObject.AddComponent<UnityEngine.UI.AspectRatioFitter>();
+            fit.aspectMode = UnityEngine.UI.AspectRatioFitter.AspectMode.EnvelopeParent;
+            fit.aspectRatio = 16f / 9f;
+            UIKit.Pic(sheet, "Story/UI/letter_background");
+            RectTransform text = letterText.rectTransform;
+            text.SetParent(sheet, false);
+            text.anchorMin = new Vector2(.285f, .1f);
+            text.anchorMax = new Vector2(.735f, .92f);
+            text.offsetMin = text.offsetMax = Vector2.zero;
+            letterText.color = UIKit.Ink;
+            letterText.enableAutoSizing = true;
+            letterText.fontSizeMin = 20;
+            letterText.fontSizeMax = 32;
+            letterText.lineSpacing = 6;
+            letterText.alignment = TextAlignmentOptions.MidlineLeft;
+        }
+        if (sheet != null) sheet.gameObject.SetActive(letterMode);
+    }
+
     private void ConfigureTextMode(bool letterMode)
     {
+        ShowSheet(letterMode);
         keepLinesOnScreen = letterMode;
 
         HideAllTexts();

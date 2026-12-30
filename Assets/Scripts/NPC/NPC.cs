@@ -92,10 +92,25 @@ public class NPC : MonoBehaviour, IInteractable
         }
     }
 
+    //Turns to the player; somebody who sits keeps sitting as they are
+    void FacePlayer()
+    {
+        PlayerMovement player = PlayerMovement.Current;
+        if (player == null) return;
+        player.StandBeside(transform);
+        if (animationController != null && animationController.DefaultIdleState is NPCAnimationController.AnimState.Sit or NPCAnimationController.AnimState.SitSwing) return;
+        float side = player.transform.position.x < transform.position.x ? -1 : 1;
+        Vector3 s = transform.localScale;
+        Transform body = GetComponentInChildren<Animator>()?.transform;
+        bool mirrored = body != null && body != transform && body.localScale.x < 0; //Some bodies were turned by hand in the scene
+        transform.localScale = new Vector3(side * (mirrored ? -1 : 1) * Mathf.Abs(s.x), s.y, s.z);
+    }
+
     void StartDialogue()
     {
         dialogueUI.SetActiveNPC(this);
         waypointMover?.SetTalking(true);
+        FacePlayer();
 
         //A quest may have been handed in since the last talk: move on to the stage that follows it
         ResolveCurrentDialogueData();
