@@ -26,3 +26,20 @@ If Unity exits with 198 ("No valid Unity Editor license"), open Unity Hub once w
 
 ## Test log
 See the end of this file; newest first.
+
+### 2026-12-30, final code (`cc7e48e`)
+- Play-mode tests: 18 of 18 pass.
+- Automatic complete games on the development build: `full` (Yasha, all optional tasks, papercut cut by mouse, save → menu → continue), `short` (Yasha, only what is needed, prologue skipped, 4:3), `girl` (Sonya, 16:10), `early` (Sonya, Semen before the House of Culture, 21:9). All pass with no logged errors. Repeat with `Run-Validation.ps1 -Steps Play`.
+- A cut-off save file is restored from its backup; the game was finished from there.
+- Release build: starts with no errors, contains no test tools.
+- The hidden-object boxes were tested by sending clicks straight to the objects, so dragging covering things away by hand is not covered.
+
+## Known limits
+- Nobody has listened to the generated music and sounds, or judged difficulty, pacing and feeling. Length for a person is not measured.
+- The controls for a gamepad exist in code but were never tested.
+- The licence of the font "Veteran Typewriter", of the two older music tracks and of some older sounds is not verified. Check before publishing.
+
+## Next steps
+1. The owner plays the release build once from start to end.
+2. Fix what comes out of it; review HISTORICAL_REVIEW with an expert; replace art from ART_REQUESTS as it arrives.
+3. With the owner's approval: push the branch, merge into `main`.
