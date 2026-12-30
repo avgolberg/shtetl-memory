@@ -30,7 +30,7 @@ public class Hud : MonoBehaviour
 
         saved = UIKit.Rect(canvas.transform, "Saved", UIKit.BottomRight, new Vector2(-30, 24), new Vector2(240, 40)).gameObject.AddComponent<CanvasGroup>();
         UIKit.Text(UIKit.Fill(UIKit.Rect(saved.transform, "Text", UIKit.Center, Vector2.zero, Vector2.zero)), "Game saved", 24, UIKit.Paper, TextAlignmentOptions.Right);
-        controls = UIKit.Rect(canvas.transform, "Controls", UIKit.Bottom, new Vector2(0, 40), new Vector2(1240, 70)).gameObject.AddComponent<CanvasGroup>();
+        controls = UIKit.Rect(canvas.transform, "Controls", UIKit.Bottom, new Vector2(0, 40), new Vector2(960, 64)).gameObject.AddComponent<CanvasGroup>();
         UIKit.Box((RectTransform)controls.transform, new Color32(38, 27, 30, 200));
         UIKit.Text(UIKit.Fill(UIKit.Rect(controls.transform, "Text", UIKit.Center, Vector2.zero, Vector2.zero), 20, 6, 20, 6),
             "Walk: A, D or arrows     Run: Shift     Look, talk, enter: E", 32, UIKit.Paper, TextAlignmentOptions.Center, 20);

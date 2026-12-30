@@ -5,6 +5,10 @@ Mapped against [STORY_SPEC.md](STORY_SPEC.md). Last audit: 2026-10-28 (read-only
 **Labels:** **[C]** confirmed in files · **[I]** inferred · **[T]** needs testing in Unity.
 Any status other than Missing still needs a play-test.
 
+## Complete game (2026-12-30, branch `dev/full-game`)
+The whole story can be played from the main menu to the credits. Current state, commands and test results: [PROGRESS.md](PROGRESS.md). Design: [GAME_BLUEPRINT.md](GAME_BLUEPRINT.md). Art list: [ART_REQUESTS.md](ART_REQUESTS.md) (replaces "Art needed" below). Facts to review: [HISTORICAL_REVIEW.md](HISTORICAL_REVIEW.md).
+**Everything below is history from before that date. Where it differs, the files above are right.** Fixed since: damaged saves, the boy showing as the girl, moving L1↔L2 arrival points, pine markers, the product name, missing House of Culture art.
+
 ## Session summary (2026-10-28)
 **Completed and committed on `main`** (the push was blocked by a GitHub 403 that day; fixed since, everything is on GitHub):
 - **Safety:** full backup at `C:\Users\Alyona\Backups\ShtetlMemory_2026-10-28`; the Vytynanka WIP and docs committed.

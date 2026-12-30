@@ -5,6 +5,8 @@ never touched. One way only: the real project is read, the copy is written. Noth
   .\Validation\Run-Validation.ps1                 # refresh the copy, apply the story setup, capture, run the tests
   .\Validation\Run-Validation.ps1 -Steps Tests    # only the play-mode tests on the copy as it is
   Steps: Refresh, Rewrite, Capture, Tests (any subset, in this order)
+  Play (only when asked for): the finished development build (Builds\Dev) plays four complete games by itself, side by side,
+  on four screen shapes, each with a save of its own. Needs a desktop; about 5 minutes.
 
 Safety guarantees (checked below):
 - The copy (D:\ShtetlValidationCopy) is a different folder with no .git, so git commands can't reach the working tree.
@@ -65,11 +67,31 @@ if ($Steps -contains "Capture") {
 }
 if ($Steps -contains "Tests") {
     $xml = Join-Path $Results "tests.xml"
+    if (Test-Path $xml) { Remove-Item $xml } #An old result must never be read as this run's result
     if ((Run-Unity "tests" @("-runTests", "-testPlatform", "EditMode", "-testFilter", "HouseOfCulturePlayTests", "-testResults", $xml)) -ne 0) { $failed = $true }
-    if (Test-Path $xml) {
+    if (-not (Test-Path $xml)) { "Tests: NOT RUN (no result file; see tests.log)"; $failed = $true }
+    else {
         $run = ([xml](Get-Content $xml -Raw)).'test-run'
         "Tests: {0} passed, {1} failed of {2}" -f $run.passed, $run.failed, $run.total
         ([xml](Get-Content $xml -Raw)).SelectNodes("//test-case[@result!='Passed']") | ForEach-Object { "  FAILED {0}: {1}" -f $_.name, $_.failure.message.'#cdata-section' }
+    }
+}
+if ($Steps -contains "Play") {
+    $exe = Join-Path $Source "Builds\Dev\ShtetlMemory.exe"
+    if (-not (Test-Path $exe)) { throw "No development build: run GameBuild.DevelopmentBatch first." }
+    $runs = foreach ($r in @(@("full", 1280, 720), @("short", 1024, 768), @("girl", 1280, 800), @("early", 1720, 720))) {
+        $dir = Join-Path $Results ("play_" + $r[0])
+        if (Test-Path $dir) { Remove-Item $dir -Recurse } #This script's own earlier output
+        New-Item -ItemType Directory $dir | Out-Null
+        $a = "-autopilot {0} -shots `"{1}`" -save `"{1}\save.json`" -screen-fullscreen 0 -screen-width {2} -screen-height {3} -logFile `"{1}\player.log`"" -f $r[0], $dir, $r[1], $r[2]
+        @{ Name = $r[0]; Dir = $dir; Process = (Start-Process $exe $a -PassThru) }
+    }
+    foreach ($run in $runs) {
+        if (-not $run.Process.WaitForExit(600000)) { $run.Process.Kill() }
+        $file = Join-Path $run.Dir "result.txt"
+        $result = if (Test-Path $file) { (Get-Content $file)[0] } else { "NOT FINISHED" }
+        "Play {0}: {1}" -f $run.Name, $result
+        if ($result -ne "PASS") { $failed = $true }
     }
 }
 if ($failed) { exit 1 }

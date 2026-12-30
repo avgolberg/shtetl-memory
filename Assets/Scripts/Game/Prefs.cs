@@ -8,9 +8,10 @@ public static class Prefs
 
     public static int TextSpeed
     {
-        get => Mathf.Clamp(PlayerPrefs.GetInt("textSpeed", 1), 0, SpeedNames.Length - 1);
+        get => Forced ?? Mathf.Clamp(PlayerPrefs.GetInt("textSpeed", 1), 0, SpeedNames.Length - 1);
         set => PlayerPrefs.SetInt("textSpeed", value);
     }
+    public static int? Forced; //The autopilot's text speed; the player's own setting stays as it is
     public static float TypingFactor => SpeedFactor[TextSpeed]; //Multiplies the delay between letters
 
     //On: a finished dialogue line moves on by itself. Off: it waits for the player.

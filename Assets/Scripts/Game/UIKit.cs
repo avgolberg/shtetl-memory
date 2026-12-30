@@ -97,7 +97,7 @@ public static class UIKit
     {
         RectTransform rect = Rect(parent, "Button " + label, anchor, pos, size);
         Button button = Clickable(rect, Box(rect, Color.white, GameTheme.Get.button, true), onClick);
-        Text(Fill(Rect(rect, "Label", Center, Vector2.zero, Vector2.zero), 18, 6, 18, 6), label, fontSize, Paper, TextAlignmentOptions.Center, 16);
+        Text(Fill(Rect(rect, "Label", Center, Vector2.zero, Vector2.zero), 18, 6, 18, 6), label, fontSize, Ink, TextAlignmentOptions.Center, 16);
         return button;
     }
 

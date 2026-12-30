@@ -202,6 +202,7 @@ public class Autopilot : MonoBehaviour
             Send();
             if (distance < 5) Time.timeScale = 1;
             if (Mathf.Abs(Player.position.x - lastX) > .3f) { lastX = Player.position.x; stuck = Time.realtimeSinceStartup; }
+            if (distance < 4 && Time.realtimeSinceStartup - stuck > .8f) break; //A wall next to the thing: close enough for a player
             Check(Time.realtimeSinceStartup - stuck < 6, $"stuck at {Player.position} in place {Here} on the way to x {x:0.#}");
             yield return null;
         }
@@ -221,7 +222,8 @@ public class Autopilot : MonoBehaviour
             yield return Wait(.25f);
             if (!worked() && !GameFlow.Busy) yield return WalkTo(thing.transform.position.x, .4f);
         }
-        Check(worked(), $"E next to {thing.name} didn't work: {what}");
+        Check(worked(), $"E next to {thing.name} at {thing.transform.position} didn't work: {what}; player at {Player.position}, busy {GameFlow.Busy}, " +
+            $"icon {FindFirstObjectByType<InteractionDetector>().interactionIcon.activeSelf}, scheme {FindFirstObjectByType<PlayerInput>().currentControlScheme}, talking {DialogueController.Instance.ActiveNPC?.npcId}");
     }
 
     static T Named<T>(string name) where T : Component
@@ -258,9 +260,12 @@ public class Autopilot : MonoBehaviour
     {
         Step($"talk to {npcId}: {string.Join(" | ", answers)}");
         NPC npc = FindObjectsByType<NPC>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Single(n => n.npcId == npcId);
-        yield return Use(npc, () => DialogueController.Instance.ActiveNPC == npc, "talk");
         int next = 0;
         bool pictured = false;
+        do //An answer usually ends the talk: the player comes back for the next question
+        {
+        int before = next;
+        yield return Use(npc, () => DialogueController.Instance.ActiveNPC == npc, "talk");
         while (DialogueController.Instance.ActiveNPC == npc)
         {
             Button[] buttons = DialogueController.Instance.choiceContainer.GetComponentsInChildren<Button>(false);
@@ -276,6 +281,9 @@ public class Autopilot : MonoBehaviour
             }
             else yield return Press(Key.Space);
         }
+        if (next == before) break;
+        yield return Wait(.2f);
+        } while (next < answers.Length);
         Check(next >= answers.Length, $"the talk ended before '{(next < answers.Length ? answers[next] : "")}'");
         yield return Wait(.2f);
     }
@@ -345,7 +353,7 @@ public class Autopilot : MonoBehaviour
     IEnumerator Play()
     {
         yield return Wait(1.5f);
-        Prefs.TextSpeed = 3;
+        Prefs.Forced = 3;
         Step("main menu");
         Check(MainMenu.IsOpen, "no main menu");
         yield return Shot("menu");
@@ -356,13 +364,21 @@ public class Autopilot : MonoBehaviour
             yield return Shot("settings");
             yield return ClickButton("Back");
         }
-        yield return Prologue();
-        yield return House();
-        if (route == "early") yield return EarlyVisits();
-        yield return HouseOfCulture();
-        yield return Evidence1();
-        yield return Grave();
-        yield return Ending();
+        //-from <n>: goes on from a save made at that part (parts/<n>.json of an earlier run)
+        IEnumerator[] parts = { Prologue(), House(), route == "early" ? EarlyVisits() : null, HouseOfCulture(), Evidence1(), Grave(), Ending() };
+        string[] args = Environment.GetCommandLineArgs();
+        int at = Array.IndexOf(args, "-from"), from = at >= 0 ? int.Parse(args[at + 1]) : 0;
+        if (from > 0) { yield return ClickButton("Continue"); yield return Wait(.8f); }
+        for (int i = from; i < parts.Length; i++)
+        {
+            if (i > 0)
+            {
+                SaveController.Instance.SaveGame();
+                Directory.CreateDirectory(Path.Combine(folder, "parts"));
+                File.Copy(args[Array.IndexOf(args, "-save") + 1], Path.Combine(folder, "parts", i + ".json"), true);
+            }
+            if (parts[i] != null) yield return parts[i];
+        }
     }
 
     IEnumerator Prologue()
@@ -483,12 +499,14 @@ public class Autopilot : MonoBehaviour
         yield return Road("L2->Market Square Waypoint", "5");
         if (route == "short") yield break;
         yield return Road("House of Culture Door", "6");
-        yield return Talk("NPC Oksana", "I found an old wedding invitation.", "Who could tell me more about it?");
+        yield return Talk("NPC Oksana", "I found an old wedding invitation.", route == "early" ? "I met Semen. Would he know more?" : "Who could tell me more about it?");
         if (Full)
         {
             Step("clues");
             yield return Use(Named<InspectPoint>("Visitors' Book"), () => GraveInfoUI.Instance.IsOpen, "book");
             yield return Popups("visitors_book");
+            yield return Papercut();
+            yield return Talk("NPC Oksana", "Look, I made a vytynanka!");
         }
         yield return Road("House of Culture Exit", "5");
         if (!Full) yield break;
@@ -503,11 +521,59 @@ public class Autopilot : MonoBehaviour
         yield return Talk("NPC Zina", "I looked at all of them.");
     }
 
+    IEnumerator MouseTo(Vector2 at, bool down)
+    {
+        InputSystem.QueueStateEvent(Mouse.current, new MouseState { position = at }.WithButton(MouseButton.Left, down));
+        yield return null;
+    }
+
+    //Cuts the whole papercut by hand: holds the mouse button and follows every line
+    IEnumerator Papercut()
+    {
+        Step("papercut");
+        yield return Use(Named<MiniGameItem>("Vytynanka Workshop Table"), () => VytynankaMiniGame.Instance.IsOpen, "workshop table");
+        yield return Wait(.3f);
+        yield return Shot("papercut_start");
+        VytynankaMiniGame game = VytynankaMiniGame.Instance;
+        yield return Click(game.GetComponentsInChildren<Button>().First(b => b.name.StartsWith("cream", StringComparison.OrdinalIgnoreCase)));
+        yield return Wait(.3f);
+        const System.Reflection.BindingFlags Any = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
+        object Get(object o, string name) => o.GetType().GetField(name, Any)?.GetValue(o) ?? o.GetType().GetProperty(name, Any)?.GetValue(o);
+        var area = (RectTransform)Get(game, "drawLineContainer");
+        var lines = ((IEnumerable)Get(game, "lines")).Cast<object>().ToArray();
+        Check(lines.Length > 0, "no lines to cut");
+        for (int l = 0; l < lines.Length; l++)
+        {
+            stepStarted = Time.realtimeSinceStartup;
+            var point = lines[l].GetType().GetMethod("PointAt", new[] { typeof(float) });
+            Vector2 At(float s) => RectTransformUtility.WorldToScreenPoint(null, area.TransformPoint((Vector2)point.Invoke(lines[l], new object[] { s })));
+            float length = (float)Get(lines[l], "Length");
+            for (int tries = 0; tries < 6 && !(bool)Get(lines[l], "Done"); tries++)
+            {
+                yield return MouseTo(At((float)Get(lines[l], "progress")), false);
+                yield return null;
+                for (float s = (float)Get(lines[l], "progress"); s < length + 12 && !(bool)Get(lines[l], "Done"); s += 12) yield return MouseTo(At(s), true);
+                yield return MouseTo(At(length), false);
+            }
+            Check((bool)Get(lines[l], "Done"), $"line {l} can't be cut to the end: {Get(lines[l], "progress")} of {length}");
+            if (l == lines.Length / 2) yield return Shot("papercut_cutting");
+        }
+        yield return Wait(.8f);
+        yield return ClickButton("Unfold");
+        yield return Until(() => FindButton("Keep it") != null, "mounting", 30);
+        yield return Wait(.4f);
+        yield return Shot("papercut_done");
+        yield return ClickButton("Keep it");
+        yield return Wait(.5f);
+        Check(Flag("vytynanka_made"), "the papercut wasn't kept");
+    }
+
     IEnumerator Evidence1()
     {
         yield return Road("Road to School Street", "7");
         yield return Road("Art College Door", "8");
         yield return Talk("NPC Professor", "This class photo: was it taken here?");
+        if (Full) yield return Talk("NPC Professor", "Look, I made a vytynanka!");
         yield return SearchBook("Register Cupboard", "register_found", "Fania Hurvits, 1922", "Feiga Shapiro, 1922");
         yield return Connect("name", "passport", "register");
         yield return Road("Art College Exit", "7");

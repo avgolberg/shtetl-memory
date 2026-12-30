@@ -61,6 +61,11 @@ public class DialogueController : MonoBehaviour
     public void ShowDialogueUI(bool show)
     {
         dialoguePanel.SetActive(show); //Toggle UI visability
+        if (show)
+        {
+            var rt = (RectTransform)dialoguePanel.transform;
+            rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, 50f + Lift);
+        }
 
         //A button left selected (e.g. the close button) would also react to Space
         if (show && EventSystem.current != null)
@@ -137,6 +142,9 @@ public class DialogueController : MonoBehaviour
         LayoutRebuilder.ForceRebuildLayoutImmediate(choiceContainer as RectTransform);
     }
 
+    //Indoors the camera is close and people stand low on the screen: the panel goes above their heads
+    static float Lift => SaveController.Instance.CurrentLocation is { CameraSize: > 0 } ? 470f : 0f;
+
     public void AdjustDialoguePanelPosition(int choiceCount)
     {
         float y = choiceCount switch
@@ -146,7 +154,7 @@ public class DialogueController : MonoBehaviour
             3 => 115f,
             _ => 115f + 45f * (choiceCount - 3) //Each further 40 px button (+5 spacing) grows the list downwards
         };
-        StartCoroutine(MovePanel(y));
+        StartCoroutine(MovePanel(y + Lift));
     }
     
     IEnumerator MovePanel(float targetY)

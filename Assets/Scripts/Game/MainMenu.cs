@@ -128,7 +128,10 @@ public class MainMenu : MonoBehaviour
     {
         if (!IsOpen) return;
         for (int i = 0; i < 4; i++)
-            if (layers[i] != null) layers[i].anchoredPosition = new Vector2(Mathf.Sin(Time.unscaledTime * .2f) * i * 7f, 0);
+        {
+            layers[i].anchoredPosition = new Vector2(Mathf.Sin(Time.unscaledTime * .2f) * i * 7f, 0);
+            layers[i].localScale = Vector3.one * (1f + i * .009f); //Wide enough to cover the edges while it sways
+        }
         if (back != null && Time.frameCount > openedFrame && Keyboard.current?.escapeKey.wasPressedThisFrame == true) back();
     }
 
@@ -152,7 +155,7 @@ public class MainMenu : MonoBehaviour
         "<color=#ffde82>Idea, story and direction</color>\nAlyona Berezorutska\n\n" +
         "<color=#ffde82>Programming, added art, sound and music</color>\nmade with Claude (Anthropic)\n\n" +
         "<color=#ffde82>Characters</color>\nEasyChara, Casual Collection\n\n" +
-        "<color=#ffde82>Village and nature art, interface</color>\nKenney (kenney.nl), CC0\nVillage Assets\n\n" +
+        "<color=#ffde82>Village and nature art, interface</color>\nKenney (kenney.nl), CC0\n\n" +
         "<color=#ffde82>More music and sounds</color>\n\"First Light Particles\"\n\"Peaceful Theme\"\n\n" +
         "<color=#ffde82>Font</color>\nVeteran Typewriter\n\n" +
         "<color=#ffde82>Made with</color>\nUnity\n\n\n" +

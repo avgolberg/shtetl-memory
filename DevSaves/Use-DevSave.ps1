@@ -2,13 +2,13 @@
 # Usage (Unity must not be in Play mode):
 #   powershell -ExecutionPolicy Bypass -File DevSaves\Use-DevSave.ps1 l2_street_end_post_intro
 # Restore a backup by copying a saveData.backup-*.json over saveData.json in the same folder.
-# The save folder follows Player Settings company/product names (currently DefaultCompany / "Messing Around").
+# The save folder follows Player Settings company/product names (currently "Shtetl Memory" / "Shtetl Memory").
 param([Parameter(Mandatory = $true)][string]$Preset)
 
 $presetPath = Join-Path $PSScriptRoot "$Preset.json"
 if (-not (Test-Path $presetPath)) { throw "Preset not found: $presetPath" }
 
-$saveDir = Join-Path $env:USERPROFILE 'AppData\LocalLow\DefaultCompany\Messing Around'
+$saveDir = Join-Path $env:USERPROFILE 'AppData\LocalLow\Shtetl Memory\Shtetl Memory'
 $savePath = Join-Path $saveDir 'saveData.json'
 New-Item -ItemType Directory -Force $saveDir | Out-Null
 

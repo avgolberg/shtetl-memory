@@ -37,6 +37,13 @@ public class SaveController : MonoBehaviour
         Instance = this;
 
         saveLocation = Path.Combine(Application.persistentDataPath, "saveData.json");
+#if DEVELOPMENT_BUILD && !UNITY_EDITOR
+        //The autopilot plays with its own save, never with the player's
+        string[] args = System.Environment.GetCommandLineArgs();
+        int own = System.Array.IndexOf(args, "-save");
+        if (own >= 0 && own + 1 < args.Length) saveLocation = args[own + 1];
+        else if (System.Array.IndexOf(args, "-autopilot") >= 0) saveLocation = Path.Combine(Application.persistentDataPath, "autopilotSave.json");
+#endif
 #if UNITY_EDITOR
         //Automated play tests use a save file of their own, never the player's
         string testSave = UnityEditor.SessionState.GetString(TestSavePathKey, "");
@@ -149,6 +156,7 @@ public class SaveController : MonoBehaviour
         {
             //First launch: start in the location the player is placed in, create empty inventory, then write the save
             SetCurrentLocation(FindFallbackLocation(GameObject.FindGameObjectWithTag("Player").transform.position));
+            if (currentLocation != null) currentLocation.ApplyToCamera(FindFirstObjectByType<CinemachineConfiner2D>());
             InventoryController.Instance.SetInventoryItems(new List<InventorySaveData>());
             SaveGame();
         }

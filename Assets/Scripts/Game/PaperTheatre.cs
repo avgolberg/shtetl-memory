@@ -44,11 +44,11 @@ public class PaperTheatre : MonoBehaviour
         }
         overlay = UIKit.Rect(layers[3], "Overlay", UIKit.Center, Vector2.zero, new Vector2(1920, 1080));
 
-        RectTransform band = UIKit.Rect(canvas.transform, "Caption", UIKit.Bottom, new Vector2(0, 46), new Vector2(1420, 168));
+        RectTransform band = UIKit.Rect(canvas.transform, "Caption", UIKit.Bottom, new Vector2(0, 34), new Vector2(1420, 142));
         UIKit.Box(band, new Color32(28, 19, 22, 225));
         captionGroup = band.gameObject.AddComponent<CanvasGroup>();
         captionGroup.blocksRaycasts = false;
-        caption = UIKit.Text(UIKit.Fill(UIKit.Rect(band, "Text", UIKit.Center, Vector2.zero, Vector2.zero), 50, 26, 50, 16), "", 42, UIKit.Paper, TextAlignmentOptions.Center, 28);
+        caption = UIKit.Text(UIKit.Fill(UIKit.Rect(band, "Text", UIKit.Center, Vector2.zero, Vector2.zero), 50, 18, 50, 18), "", 42, UIKit.Paper, TextAlignmentOptions.Center, 28);
         hint = UIKit.Text(UIKit.Rect(band, "Hint", UIKit.BottomRight, new Vector2(-18, 8), new Vector2(420, 30)), "Click or press Space", 20, new Color(1, .95f, .85f, .6f), TextAlignmentOptions.Right);
         skipButton = UIKit.Button(canvas.transform, "Skip", UIKit.TopRight, new Vector2(-40, -40), new Vector2(170, 62), () => skipping = advance = true, 28);
         canvas.gameObject.SetActive(false);

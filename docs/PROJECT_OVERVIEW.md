@@ -40,6 +40,21 @@
 | Save (JSON file in `persistentDataPath`) | `Save/SaveController.cs`, `Save/SaveData.cs` |
 | Sound, music per location | `Controllers/Sounds/*` |
 
+## Complete-game systems (2026-12-30, `Assets/Scripts/Game/`)
+| Part | Files |
+|---|---|
+| Flow: menu, prologue, play, epilogue, credits | `GameFlow`, `MainMenu`, `PaperTheatre` (layered papercut scenes) |
+| Story rules (flags start quests), autosave | `StoryDirector`; texts and quests are written by `Assets/Editor/ShtetlTools/FullGameStory.cs` |
+| Evidence and questions | `Evidence`, `EvidenceBoard` |
+| Old documents to search | `DocumentDesk`, `DocumentSearch` |
+| Map and travel | `TownMap`, `MapPlace` |
+| Market memories | `MemoryObject` |
+| Screen elements | `Hud`, `UIKit`, `GameTheme` |
+| Settings, sound, translation | `Prefs`, `Sfx`, `Loc` (template: `docs/strings_template.csv`, menu **Shtetl → Export Strings**) |
+| Automatic player (development builds only) | `Autopilot` |
+
+Places 7 School Street, 8 Art College and 9 Library, and all "Full Game" groups, are built by `FullGameSetup`.
+
 ## Existing art
 - **Environment:**
   - `Sprites/Village Assets/` (2D village pack, platformer buildings with tile assets)

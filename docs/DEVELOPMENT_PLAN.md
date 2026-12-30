@@ -2,6 +2,8 @@
 
 **Goal:** finish ShtetlMemory quickly and reliably, preserving [STORY_SPEC.md](STORY_SPEC.md) and reusing existing systems.
 
+> **2026-12-30:** all milestones (M2–M4) are implemented on `dev/full-game`. Next: the owner's play-test, then merging into `main`. See [PROGRESS.md](PROGRESS.md). The milestone lists below are history.
+
 ## Roles
 - **Claude:** primary developer. Assembles locations, places environment assets, configures NPCs, quests, transitions and UI, and writes code.
 - **Owner:** reviews visuals, play-tests, supplies or generates missing art, makes story decisions.

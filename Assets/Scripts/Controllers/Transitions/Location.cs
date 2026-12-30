@@ -17,6 +17,7 @@ public class Location : MonoBehaviour
     [SerializeField] private float cameraSize; //Orthographic size here; 0 keeps the game's default (interiors are drawn closer)
 
     static float defaultCameraSize;
+    static Color? skyColor;
 
     public string LocationID => locationID;
     public string LocationName => locationName;
@@ -32,6 +33,11 @@ public class Location : MonoBehaviour
         if (confiner == null) return;
 
         confiner.BoundingShape2D = mapBoundary;
+        if (Camera.main != null) //A room can be narrower than a very wide screen: dark walls beside it, not sky
+        {
+            skyColor ??= Camera.main.backgroundColor;
+            Camera.main.backgroundColor = cameraSize > 0f ? new Color32(30, 21, 24, 255) : skyColor.Value;
+        }
         var cam = confiner.GetComponent<CinemachineCamera>();
         if (cam != null)
         {
