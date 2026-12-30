@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -72,6 +72,7 @@ public static class FullGameSetup
         Systems();
         Register();
         Motion();
+        log.Append(PaintedWorld.Apply(GroundY));
         Canvases();
         AssetDatabase.SaveAssets();
         log.Append(Validate());
@@ -89,7 +90,7 @@ public static class FullGameSetup
                 var importer = (TextureImporter)AssetImporter.GetAtPath(path);
                 bool sprite = folder.StartsWith("Assets/Sprites");
                 var type = sprite ? TextureImporterType.Sprite : TextureImporterType.Default;
-                if (importer.textureType == type && importer.maxTextureSize == 2048 && !importer.mipmapEnabled && (sprite || importer.npotScale == TextureImporterNPOTScale.None)) continue;
+                if (importer.textureType == type && (!sprite || importer.spriteImportMode == SpriteImportMode.Single) && importer.maxTextureSize == 2048 && !importer.mipmapEnabled && (sprite || importer.npotScale == TextureImporterNPOTScale.None)) continue;
                 importer.textureType = type;
                 if (sprite) importer.spriteImportMode = SpriteImportMode.Single;
                 else importer.npotScale = TextureImporterNPOTScale.None;

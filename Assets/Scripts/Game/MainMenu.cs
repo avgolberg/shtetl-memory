@@ -13,7 +13,7 @@ public class MainMenu : MonoBehaviour
 
     Canvas canvas;
     RectTransform art, page;
-    readonly RectTransform[] layers = new RectTransform[4];
+    RectTransform painting;
     Image dim;
     Action back;
     int openedFrame;
@@ -26,12 +26,8 @@ public class MainMenu : MonoBehaviour
         dim = UIKit.Box(UIKit.Fill(UIKit.Rect(canvas.transform, "Dim", UIKit.Center, Vector2.zero, Vector2.zero)), Color.black, null, true);
         art = UIKit.Rect(canvas.transform, "Art", UIKit.Center, Vector2.zero, new Vector2(1920, 1080));
         art.gameObject.AddComponent<RectMask2D>();
-        string[] names = { "bg", "back", "mid", "front" };
-        for (int i = 0; i < 4; i++)
-        {
-            layers[i] = UIKit.Rect(art, names[i], UIKit.Center, Vector2.zero, new Vector2(1920, 1080));
-            UIKit.Pic(layers[i], "Story/Papercuts/menu_" + names[i]);
-        }
+        painting = UIKit.Rect(art, "Painting", UIKit.Center, Vector2.zero, new Vector2(1920, 1080));
+        UIKit.Pic(painting, "Story/UI/title");
         page = UIKit.Fill(UIKit.Rect(canvas.transform, "Page", UIKit.Center, Vector2.zero, Vector2.zero));
         canvas.gameObject.SetActive(false);
     }
@@ -127,11 +123,9 @@ public class MainMenu : MonoBehaviour
     void Update()
     {
         if (!IsOpen) return;
-        for (int i = 0; i < 4; i++)
-        {
-            layers[i].anchoredPosition = new Vector2(Mathf.Sin(Time.unscaledTime * .2f) * i * 7f, 0);
-            layers[i].localScale = Vector3.one * (1f + i * .009f); //Wide enough to cover the edges while it sways
-        }
+        float t = Time.unscaledTime; //A slow look over the evening town
+        painting.localScale = Vector3.one * (1.05f + .025f * Mathf.Sin(t * .07f));
+        painting.anchoredPosition = new Vector2(Mathf.Sin(t * .09f) * 26f, Mathf.Sin(t * .06f) * 10f);
         if (back != null && Time.frameCount > openedFrame && Keyboard.current?.escapeKey.wasPressedThisFrame == true) back();
     }
 
